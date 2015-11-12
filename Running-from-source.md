@@ -35,9 +35,9 @@ These instructions are from a clean download of an Eclipse Luna Modelling distri
 4. Open the `org.hawk.targetplatform/org.hawk.targetplatform.target` file, wait for the target definition to be resolved and click on `Set as Target Platform`.
 5. Close the `_hawk_runtime_example` project (it is an example project running Hawk in standalone mode) if you do not need it.
 6. Close the experimental `org.hawk.epsilon.queryaware` project if you do not need it. If you do, you'll need to import the `StaticAnalysis` projects within [epsilonlabs](https://github.com/epsilonlabs/epsilonlabs) and the [effectivemetamodel](https://github.com/wrwei/org.eclipse.epsilon.labs.effectivemetamodel) project.
-7. Install [IvyDE](https://ant.apache.org/ivy/ivyde/) into your Eclipse instance, right click on `org.hawk.neo4j-v2.dependencies/2.0.1` and use "Ivy > Retrieve 'dependencies'". The libraries should appear within `Referenced Libraries`.
-8. Download the dependencies mentioned in `org.hawk.ifc/lib/README.txt`.
-9. Force a full rebuild with `Project > Clean... > Clean all projects` if you still have errors.
-10. To build the update site, run first `org.hawk.updatesite/Build Site.launch`, wait for the "PDE Export" background job to complete, refresh `org.hawk.updatesite` and then run `Publish Site.launch`. A zip file named `hawk-updatesite-YYYYMMDD.zip` will be generated in the same directory.
+7. Install [IvyDE](https://ant.apache.org/ivy/ivyde/) into your Eclipse instance, right click on `org.hawk.neo4j-v2.dependencies` and use "Ivy > Retrieve 'dependencies'". The libraries should appear within `Referenced Libraries`.
+8. Use IvyDE in the same way for the `org.hawk.orientdb` project.
+9. Download the dependencies mentioned in `org.hawk.ifc/lib/README.txt`.
+10. Force a full rebuild with `Project > Clean... > Clean all projects` if you still have errors.
 
 After all these steps, you should have a working version of Hawk with all optional dependencies and no errors.
