@@ -7,3 +7,5 @@ Once the wizard is finished, open the `.localhawkmodel` file to browse through i
 The actual editor is a customized version of the [Epsilon Exeed](http://www.eclipse.org/epsilon/doc/articles/inspect-models-exeed/) editor, which is based on the standard EMF reflective tree-based editor. The contents of the graph are navigated lazily, so we can open huge models very quickly and navigate through them.
 
 The editor also provides additional "Custom" actions when we right click on a top-level node (usually labelled with URLs). Currently, it supports an efficient `Fetch by EClass` method, that allows fetching all the instances of a type immediately, without having to load the rest of the model. Future versions of Hawk may expose additional operations through this menu.
+
+Finally, the EMF resource can be used normally from any EMF-based tools (e.g. transformation engines). However, to make the most out of the resources it will be necessary to extend the tools to have them integrate the efficient graph-based operations that are not part of the EMF Resource interface.
