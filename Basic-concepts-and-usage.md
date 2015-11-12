@@ -131,7 +131,7 @@ For this particular example, we'd set the fields like this:
 
 After pressing OK, Hawk will spend some time computing the derived attribute and indexing the value. After that, queries such as `return Class.all.select(c|c.ownedOperationCount > 20);` will complete much faster.
 
-# Query the graph
+# Querying the graph
 
 To query the indexed models, use the "Query" button of the Hawk view. This dialog will open:
 
