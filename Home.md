@@ -2,7 +2,8 @@ Welcome to the Hawk wiki! Hawk is a model indexing solution that can take models
 
 # Users
 
-* [[Using Hawk]]
+* [[Basic use of Hawk]]
+* [[Example queries on UML models]]
 * [[Meta-level queries in Hawk]]
 * [[Additional resources]]
 
