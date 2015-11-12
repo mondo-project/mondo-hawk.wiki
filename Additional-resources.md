@@ -1,0 +1,15 @@
+# Screencasts
+
+We have several screencasts that show how to use Hawk and work on its code:
+
+* [Running of basic operations](https://www.youtube.com/watch?v=hQbkA0jmBTY)
+* [Use of advanced features](https://www.youtube.com/watch?v=pGL2-lJ0HAg)
+* [Download and configuration of Hawk onto a fresh Eclipse Luna (Modeling Tools) distribution](https://www.youtube.com/watch?v=d_DqR-0v_4s)
+
+# Papers
+
+* [Hawk: towards a scalable model indexing architecture](http://dl.acm.org/citation.cfm?id=2487771)
+* [A Framework to Benchmark NoSQL Data Stores for Large-Scale Model Persistence](http://link.springer.com/chapter/10.1007%2F978-3-319-11653-2_36)
+* [Towards Scalable Querying of Large-Scale Models](http://link.springer.com/chapter/10.1007%2F978-3-319-09195-2_3)
+* [Evaluation of Contemporary Graph Databases for Efficient Persistence of Large-Scale Models](http://www.jot.fm/contents/issue_2014_07/article3.html)
+* [Towards Incremental Updates in Large-Scale Model Indexes](http://link.springer.com/chapter/10.1007%2F978-3-319-21151-0_10)
