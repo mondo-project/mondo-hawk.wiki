@@ -1,4 +1,6 @@
-Welcome to the Hawk wiki! Hawk is a model indexing solution that can take models written with various technologies and turn them into graphs, for easier and faster querying. The following links provide additional resources for users and developers.
+Welcome to the Hawk wiki!
+
+Hawk is a model indexing solution that can take models written with various technologies and turn them into graphs, for easier and faster querying. The following links provide additional resources for users and developers.
 
 # Users
 
