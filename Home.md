@@ -5,8 +5,9 @@ Hawk is a model indexing solution that can take models written with various tech
 # Users
 
 * [[Installation]]
-* [[Basic use of Hawk]]
+* [[Basic concepts and usage]]
 * [[Example queries on UML models]]
+* [[Browsing local graphs as EMF models]]
 * [[Meta-level queries in Hawk]]
 * [[Additional resources]]
 
