@@ -58,3 +58,85 @@ The dialog requires these fields:
 * Min/max delay: minimum and maximum delays in milliseconds between synchronisations. Hawk will start at the minimum value: every time it does not find any changes, it will double the delay up to the maximum value. If it finds a change, it will reset back to the minimum value. Periodic synchronisation can be completely disabled by changing the minimum and maximum delays to 0: in this mode, Hawk will only synchronise on startup, when a repository is added or when the user requests it manually.
 
 Once these fields have been filled in, Hawk will create and set up the index in a short period.
+
+# Managing metamodels
+
+After creating the index, the next step is to register the metamodels of the models that are going to be indexed. To do this, select the index in the Hawk view and either double click it or click on the "Configure" button. The configure dialog will open:
+
+![Hawk configure dialog](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/img/hawk_metamodels.png)
+
+The configure dialog has several tabs. For managing metamodels, we need to go to the "Metamodels" tab. It will list the URIs of the currently registered metamodels. If a metamodel we need is not listed there, we can use the "Add" button to provide Hawk with the appropriate file to be indexed (e.g. the `.ecore` file for EMF-based models). We can also "Remove" metamodels: this will remove all dependent models and metamodels as well.
+
+To try out Hawk, we recommend adding the [JDTAST.ecore](https://raw.githubusercontent.com/mondo-project/mondo-hawk/master/org.hawk.emf/src/org/hawk/emf/metamodel/examples/single/JDTAST.ecore) metamodel, which was used in the [GraBaTs 2009 case study from AtlanMod](http://www.emn.fr/z-info/atlanmod/index.php/GraBaTs_2009_Case_Study).
+
+# Managing repositories
+
+Having added the metamodels of the models to be indexed, the following step is to add the repositories to be indexed. To do so, go to the "Indexed Locations" tab of the Hawk configure dialog, and use the "Add" button. Hawk will present the following dialog:
+
+![Hawk add repository dialog](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/img/hawk_add_repo.png)
+
+The fields to be used are as follows:
+
+* Type: type of repository to be indexed.
+* Location: URL or path to the repository. For local folders, it is recommended to use the "Browse..." button to produce the adequate `file://` URL. For SVN, it is best to copy and paste the full URL. Finally, the location is irrelevant for workspace repositories: selecting any directory from "Browse..." will work just the same.
+* User + pass: for private SVN repositories, these will be the username and password to be used to connect to the repository. Hawk will store the password on the Eclipse secure storage.
+
+To try out Hawk, after adding the `JDTAST.ecore` metamodel from the previous section, we recommend adding a folder with a copy of the [set0.xmi](http://docatlanmod.emn.fr/GraBaTs/set0.xmi) file. It has around 70k model elements. To watch over the indexing process, look at the "Error Log" view or run Eclipse with the `-console` option.
+
+# Managing indexed attributes
+
+Simply indexing the models into the graph will already speed up considerably some common queries, such as finding all the instances of a type: in Hawk, this is done through direct edge traversal instead of going through the entire model. However, queries that filter model elements through the value of their attributes will need additional indexing to be set up.
+
+For instance, if we wanted to speed up `return Class.all.selectOne(c|c.name='MyClass');` (which returns the class named "MyClass"), we would need to index the `name` attribute in the `Class` type. To do so, we need to go to the Hawk configure dialog, select the "Indexed Attributes" tab and press the "Add" button. This dialog will open:
+
+![Hawk dialog for adding indexed attributes](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/img/hawk_add_indexed.png)
+
+Its fields are as follows:
+
+* Metamodel URI: the URI of the metamodel that has the type we want.
+* Type Name: the name of the type (here "Class").
+* Attribute Name: the name of the attribute to be indexed (here "name").
+
+Please allow some time after the dialog is closed to have Hawk generate the index.
+
+Currently, Hawk can index attributes with strings, booleans and numbers. Indexing will speed up not only `=`, but also `>` and all the other relational operators.
+
+# Managing derived attributes
+
+Sometimes we will need to filter model elements through a piece of information that is not directly stored among its attributes, but is rather computed from them. To speed up the process, Hawk can keep precompute these derived attributes in the graph, keeping them up to date and indexing them. For instance, if we wanted to quickly filter UML classes by their number of operations, we would go to the Hawk configure dialog, select the "Derived Attributes" tab and click on the "Add" button. This dialog would appear:
+
+![Hawk dialog for adding derived attributes](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/img/hawk_add_derived.png)
+
+The fields are as follows:
+
+* Metamodel URI: the URI of the metamodel with the type to be extended.
+* Type Name: the name of the type we are going to extend.
+* Attribute Name: the name of the new derived attribute (should be unique).
+* Attribute Type: the type of the new derived attribute.
+* isMany: true if this is a collection of values, false otherwise.
+* isOrdered: true if this is an ordered collection of values, false otherwise.
+* isUnique: true if the value should provide a unique identifier, false otherwise.
+* Derivation Language: query language that the derivation logic will be written on. [EOL](http://www.eclipse.org/epsilon/doc/eol/) is the default choice.
+* Derivation Logic: expression in the chosen language that will compute the value. Hawk provides the `self` variable to access the model element being extended.
+
+For this particular example, we'd set the fields like this:
+
+* Metamodel URI: the URI of the UML metamodel.
+* Type Name: Class.
+* Attribute Name: ownedOperationCount.
+* Attribute Type: Integer.
+* isMany, isOrdered, isUnique: false.
+* Derivation Language: EOLQueryEngine.
+* Derivation Logic: `return self.ownedOperation.size;`.
+
+After pressing OK, Hawk will spend some time computing the derived attribute and indexing the value. After that, queries such as `return Class.all.select(c|c.ownedOperationCount > 20);` will complete much faster.
+
+# Query the graph
+
+To query the indexed models, use the "Query" button of the Hawk view. This dialog will open:
+
+![Hawk query dialog](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/img/query_hawk.png)
+
+The actual query can be entered through the "Query" field manually, or loaded from a file using the "Query File" button. The query should be written in the language selected in "Query Engine". The scope of the query can be limited using the "Context Repositories" and "Context Files" fields: for instance, using `set1.xmi` on the "Context Files" field would limit it to the contents of the `set1.xmi` file.
+
+Running the query with "Run Query" button will place the results on the "Result" field.
