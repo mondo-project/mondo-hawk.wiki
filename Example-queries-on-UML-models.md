@@ -30,9 +30,9 @@ Gives the names of all the *sub*classes of "Task" (follows "superClass" in rever
 
 # Range queries with indexed or derived integer attributes
 
-    return Class.all.select(c|c.ownedOperationCount > 20);
+    return Class.all.select(c|c.ownedOperationCount > 0).name;
 
-Finds all the classes with more than 20 operations of their own.
+Finds the names of the classes with at least one operation of their own.
 
 # Advanced example: loops, variables and custom operations
 
