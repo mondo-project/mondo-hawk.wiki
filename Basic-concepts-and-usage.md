@@ -69,6 +69,8 @@ The configure dialog has several tabs. For managing metamodels, we need to go to
 
 To try out Hawk, we recommend adding the [JDTAST.ecore](https://raw.githubusercontent.com/mondo-project/mondo-hawk/master/org.hawk.emf/src/org/hawk/emf/metamodel/examples/single/JDTAST.ecore) metamodel, which was used in the [GraBaTs 2009 case study from AtlanMod](http://www.emn.fr/z-info/atlanmod/index.php/GraBaTs_2009_Case_Study).
 
+_Note:_ the EMF driver can parse regular Ecore metamodels with the `.ecore` extension, and the Modelio driver can parse UML profiles with the `.profile.xmi` extension. If you'd like to parse a `.profile.xmi` metamodel without the Modelio driver, add a line to your `eclipse.ini` file with `-Dorg.hawk.emf.metamodel.extraExtensions=.profile.xmi`.
+
 # Managing repositories
 
 Having added the metamodels of the models to be indexed, the following step is to add the repositories to be indexed. To do so, go to the "Indexed Locations" tab of the Hawk configure dialog, and use the "Add" button. Hawk will present the following dialog:
@@ -82,6 +84,17 @@ The fields to be used are as follows:
 * User + pass: for private SVN repositories, these will be the username and password to be used to connect to the repository. Hawk will store the password on the Eclipse secure storage.
 
 To try out Hawk, after adding the `JDTAST.ecore` metamodel from the previous section, we recommend adding a folder with a copy of the [set0.xmi](http://docatlanmod.emn.fr/GraBaTs/set0.xmi) file. It has around 70k model elements. To watch over the indexing process, look at the "Error Log" view or run Eclipse with the `-console` option.
+
+The supported file extensions are as follows:
+
+Driver | Extensions
+------ | ----------
+EMF | `.xmi`, `.model`, any extensions in the EMF extension factory map that use `XMIResourceFactoryImpl`, any extensions mentioned through the `org.hawk.emf.model.extraExtensions` Java system property (e.g. `-Dorg.hawk.emf.model.extraExtensions=.railway,.rail`).
+BPMN | `.bpmn`, `.bpmn2`.
+Modelio | `.modelio.zip`.
+IFC | `.ifc`, `.ifcxml`, `.ifc.txt`, `.ifcxml.txt`, `.ifc.zip`, `.ifczip`.
+
+The EMF driver in Hawk can parse `.xmi` and `.model` files any extensions that have been registered through the standard EMF extension point. Support for more extensions can be manually added by extending `eclipse.ini` with an extra line of the form `-Dorg.hawk.emf.model.extraExtensions=.railway,.rail`. The BPMN driver can parse `.bpmn` and `.bpmn2` files
 
 # Managing indexed attributes
 
