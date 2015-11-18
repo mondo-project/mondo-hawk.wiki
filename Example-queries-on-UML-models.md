@@ -57,7 +57,7 @@ Finds the names of the classes with at least one operation of their own.
     var n = count(0);
     while (n > 0) {
       counts.add(Sequence {">" + i, n});
-      i = i + 10;
+      i = i + 1;
       n = count(i);
     }
 
