@@ -2,7 +2,7 @@ These are some sample queries that can be done on any set of indexed XMI-based U
 
 In order to index XMI-based UML models, you should either register manually the UML2 `.ecore` files as metamodels (recommended if you're running Hawk from the update site), or [[build and install|Running from source]] the Modelio XMI-based model driver (which will register the EMF/UML2 3.2.1 metamodels automatically). If you're using a standard distribution of Eclipse Luna or Mars (which include EMF/UML2 5.0.0), you should register [Types.ecore](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/examples/metamodels/Types_50.ecore) and then [UML.ecore](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/examples/metamodels/UML_50.ecore).
 
-The rest of this article will run on [this toy UML model](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/examples/models/zoo/zoo.xmi), which was exported from [this Modelio 3.2.1 project](https://github.com/mondo-project/mondo-hawk/raw/gh-pages/examples/models/zoo/Zoo.modelio.zip):
+The rest of this article will run on [this toy UML XMI file](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/examples/models/zoo/zoo.xmi), which was exported from [this Modelio 3.2.1 project](https://github.com/mondo-project/mondo-hawk/raw/gh-pages/examples/models/zoo/Zoo.modelio.zip):
 
 ![Example UML model](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/examples/models/zoo/classes.png)
 
