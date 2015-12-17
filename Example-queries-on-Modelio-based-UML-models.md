@@ -4,6 +4,8 @@ All the queries are written in the [Epsilon Object Language](http://www.eclipse.
 
 ![Example UML model](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/examples/models/zoo/classes.png)
 
+To avoid ambiguity in type names, the default namespaces list in the query dialog should include `modelio://uml::statik`.
+
 # All instances of a type
 
 Returns the number of instances of "Class" in the index:
