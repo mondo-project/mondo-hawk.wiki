@@ -6,6 +6,8 @@ The rest of this article will run on [this toy UML XMI file](https://raw.githubu
 
 ![Example UML model](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/examples/models/zoo/classes.png)
 
+To avoid ambiguity in type names, the default namespaces list in the query dialog should include the UML metamodel URI (`http://www.eclipse.org/uml2/5.0.0/UML` for the above `UML.ecore` file).
+
 # All instances of a type
 
     return Class.all.size;
