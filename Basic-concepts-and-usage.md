@@ -9,7 +9,7 @@ Graph backends | Integrate database technologies | [Neo4j](http://neo4j.com/), [
 Model drivers | Integrate modelling technologies | [Ecore](https://eclipse.org/modeling/emf/), [BPMN](http://www.bpmn.org/), [Modelio](https://www.modelio.org/) (XMI- or EXML-based) and [IFC2x3/IFC4](http://www.buildingsmart-tech.org/specifications/ifc-overview)
 Query languages | Translate high-level queries into efficient graph queries | [Epsilon Object Language](http://www.eclipse.org/epsilon/doc/eol/)
 Updaters | Update the graph based on the detected changes in the models and metamodels | Built-in
-VCS managers | Integrate file-based model repositories | Local folders, [SVN](https://subversion.apache.org/) repos, Eclipse workspaces
+VCS managers | Integrate file-based model repositories | Local folders, [SVN](https://subversion.apache.org/) repos, Eclipse workspaces, HTTP files
 
 # General usage
 
