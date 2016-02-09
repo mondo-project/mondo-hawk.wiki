@@ -3,6 +3,7 @@ Hawk extends the regular EOL facilities to be able to query the metamodels regis
 * `Model.types` lists all the types registered in Hawk (`EClass` instances for EMF).
 * `Model.metamodels` lists all the metamodels registered in Hawk (`EPackage` instances for EMF).
 * `Model.getTypeOf(obj)` retrieves the type of the object `obj`.
+* `Model.getFileOf(obj)` retrieves the file containing the object `obj`.
 
 For a metamodel `mm`, these attributes are available:
 
@@ -30,3 +31,10 @@ For a slot `sl`, these attributes are available:
 * `sl.isAttribute`: true if this is an attribute slot.
 * `sl.isReference`: true if this is a reference slot.
 * `sl.isUnique`: true if the value for this slot should be unique within its model.
+
+For a file `f`, these attributes are available:
+
+* `f.path`: returns the path of the file within the repository (e.g. `/input.xmi`).
+* `f.repository`: returns the URL of the repository (e.g. `file:///home/myuser/models`).
+* `f.roots`: returns the root model elements in the file.
+* `f.contents`: returns all the model elements in the file.
