@@ -3,7 +3,8 @@ Hawk extends the regular EOL facilities to be able to query the metamodels regis
 * `Model.types` lists all the types registered in Hawk (`EClass` instances for EMF).
 * `Model.metamodels` lists all the metamodels registered in Hawk (`EPackage` instances for EMF).
 * `Model.getTypeOf(obj)` retrieves the type of the object `obj`.
-* `Model.getFileOf(obj)` retrieves the file containing the object `obj`.
+* `Model.getFileOf(obj)` retrieves the first file containing the object `obj`.
+* `Model.getFilesOf(obj)` retrieves all the files containing the object `obj`.
 
 For a metamodel `mm`, these attributes are available:
 
