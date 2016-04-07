@@ -1,4 +1,4 @@
-When querying through EOL, we can access several extra `hawk*` properties on model elemens:
+When querying through EOL, we can access several extra properties on any model element:
 
 * `hawkFile`: returns a string with the repository paths of the files that this model element belongs to, separated by ";".
 * `hawkRepo`: returns a string with the URLs of the repositories that this model element belongs to, separated by ";".
