@@ -52,7 +52,7 @@ This example requires adding a derived attribute first:
 * Attribute Type: `Integer`
 * isMany, isOrdered, isUnique: `false`
 * Derivation Language: `EOLQueryEngine`
-* Derivation Logic: `return self.ownedOperation.size;`
+* Derivation Logic: `return self.OwnedOperation.size;`
 
 After it has been added, this query will return the classes that have one or more operations:
 
