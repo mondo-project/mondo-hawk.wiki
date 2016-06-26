@@ -9,3 +9,5 @@ When querying through EOL, we can access several extra properties on any model e
 * `hawkIn`: returns a collection with all the model elements accessible through incoming references.
 * `hawkOut`: returns a collection with all the model elements accessible through outgoing references.
 * `hawkURIFragment`: returns the URI fragment of the model element within its file.
+
+There is also the `isContainedWithin(repo, path)` method for checking if an element is directly or indirectly contained within a certain file.
