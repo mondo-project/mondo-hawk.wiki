@@ -91,7 +91,8 @@ Driver | Extensions
 ------ | ----------
 EMF | `.xmi`, `.model`, any extensions in the EMF extension factory map that use `XMIResourceFactoryImpl`, any extensions mentioned through the `org.hawk.emf.model.extraExtensions` Java system property (e.g. `-Dorg.hawk.emf.model.extraExtensions=.railway,.rail`).
 BPMN | `.bpmn`, `.bpmn2`.
-Modelio | `.modelio.zip`.
+Modelio (XMI-based) | `.modelio.zip`.
+Modelio (EXML-based) | `.exml`, `.ramc`.
 IFC | `.ifc`, `.ifcxml`, `.ifc.txt`, `.ifcxml.txt`, `.ifc.zip`, `.ifczip`.
 
 The EMF driver in Hawk can parse `.xmi` and `.model` files any extensions that have been registered through the standard EMF extension point. Support for more extensions can be manually added by extending `eclipse.ini` with an extra line of the form `-Dorg.hawk.emf.model.extraExtensions=.railway,.rail`. The BPMN driver can parse `.bpmn` and `.bpmn2` files
