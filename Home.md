@@ -16,8 +16,9 @@ Hawk is a model indexing solution that can take models written with various tech
 # Hawk Server
 
 * [[Overall architecture]]
-* [[Deploying and running the server]]
 * [[Thrift API]]
+* [[Thrift API security]]
+* [[Deploying and running the server]]
 * [[Eclipse console client]]
 * [[Eclipse graphical client]]
 
