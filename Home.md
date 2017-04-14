@@ -2,7 +2,7 @@ Welcome to the Hawk wiki!
 
 Hawk is a model indexing solution that can take models written with various technologies and turn them into graphs, for easier and faster querying. The following links provide additional resources for users and developers.
 
-# Users
+# Basic use of Hawk
 
 * [[Installation]]
 * [[Basic concepts and usage]]
@@ -12,6 +12,14 @@ Hawk is a model indexing solution that can take models written with various tech
 * [[Advanced properties on model elements]]
 * [[Meta-level queries in Hawk]]
 * [[Additional resources]]
+
+# Hawk Server
+
+* [[Overall architecture]]
+* [[Deploying and running the server]]
+* [[Thrift API]]
+* [[Eclipse console client]]
+* [[Eclipse graphical client]]
 
 # Developers
 
