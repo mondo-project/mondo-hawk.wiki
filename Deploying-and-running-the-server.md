@@ -36,7 +36,7 @@ You will notice that the `.ini` file has quite a few different options defined, 
 * `-Dsvnkit.library.gnome-keyring.enabled=false` is required to work around a bug in the integration of the GNOME keyring in recent Eclipse releases.
 * `-eclipse.keyring` and `-eclipse.password` are the paths to the keyring and keyring password files which store the VCS credentials Hawk needs to access password-protected SVN repositories. (For Git repositories, you are assumed to keep your own clone and do any periodic pulling yourself.)
 * `-XX:+UseG1GC` (part of `-vmargs`) improves garbage collection in OrientDB and Neo4j.
-* `-XX:+UseStringDeduplication` noticeably reduces memory use in OrientDB.
+* `-XX:+UseStringDeduplication` (part of `-vmargs` as well) noticeably reduces memory use in OrientDB.
 
 
 Concerns for production environments
