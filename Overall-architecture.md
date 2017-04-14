@@ -21,4 +21,4 @@ The server includes plugins that use the standard OSGi HttpService facilities to
 
 All services provide a JSON endpoint, since it is compatible across all languages supported by Thrift and works well with web-based clients. However, since Hawk is performance sensitive (as we might need to encode a large number of model elements in the results of a query), it also provides endpoints with the other Thrift protocols. Binary is the most portable after JSON, and Tuple is the most efficient but is only usable from Java clients. Having all four protocols allows Hawk clients to pick the most efficient protocol that is available for their language.
 
-For more details about the APIs, please check the [[Thrift APIs]] page.
+For more details about the APIs, please check the [[Thrift API]] page.
