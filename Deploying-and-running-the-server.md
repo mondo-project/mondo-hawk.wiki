@@ -12,6 +12,7 @@ The server hosts a copy of the Hawk model indexer, which may need to access remo
 /path/to/keyringfile
 ```
 That path should be only readable by the user running the server, for added security.
+
 2. An encryption password must be set. For Windows and Mac, the available OS integration should be enough. For Linux environments, two lines have to be added at the beginning of the mondo-server.ini file, specifying the path to a password file with:
 ```
 -eclipse.password
