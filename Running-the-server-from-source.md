@@ -22,3 +22,5 @@ Welcome to the Hawk Server!
 List available commands with 'hserverHelp'.
 Stop the server with 'shutdown' and then 'close'.
 ```
+
+You are done! You can also use "Debug" to track bugs in the server itself.
