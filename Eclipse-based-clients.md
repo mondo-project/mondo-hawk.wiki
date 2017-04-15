@@ -1,4 +1,4 @@
-Hawk includes multiple optional features to integrate the [[Thrift APIs|Thrift API]] with its regular Eclipse-based graphical user interface:
+Hawk includes multiple optional features to integrate the [[Thrift APIs|Thrift API]] with regular Eclipse-based tooling:
 
 * A custom Hawk instance type that operates over the Thrift API instead of locally.
 * An EMF abstraction that allows for treating remote models as local ones.
