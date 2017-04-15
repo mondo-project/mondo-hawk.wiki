@@ -26,5 +26,6 @@ Hawk is a model indexing solution that can take models written with various tech
 
 * [[Dependencies]]
 * [[Running from source]]
+* [[Running the server from source]]
 * [[Building the update sites]]
 * [[Building with plain Maven]]
