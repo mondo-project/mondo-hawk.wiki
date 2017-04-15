@@ -1,6 +1,6 @@
 You can talk to a Hawk server from one of the console client products in the latest [release](https://github.com/mondo-project/mondo-hawk/releases). Using the product only requires unpacking the product and running the main executable within it. Alternatively, you could install the "Hawk CLI Feature" into your Eclipse instance and use these commands from the "Host OSGi Console" in the Console view.
 
-Each of the APIs has its own set of commands.
+Each [Thrift API] has its own set of commands.
 
 ## Hawk
 
