@@ -8,4 +8,4 @@ These instructions are from a clean download of an Eclipse Luna Modelling distri
 6. Download the dependencies mentioned in `org.hawk.ifc/lib/README.txt`.
 7. Force a full rebuild with `Project > Clean... > Clean all projects` if you still have errors.
 
-After all these steps, you should have a working version of Hawk with all optional dependencies and no errors.
+After all these steps, you should have a working version of Hawk with all optional dependencies and no errors. You can now use "Run as... > Eclipse Application" to open a nested Eclipse with the Hawk GUI running inside it.
