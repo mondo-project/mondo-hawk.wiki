@@ -28,7 +28,7 @@ All these aspects are transparent to the user: the only difference is selecting 
 
 ## Editor for remote model access descriptors
 
-There are many different use cases for retrieving models over the network, each with their own requirements. The EMF model abstraction uses a `.hawkmodel` model access descriptor to specify the exact configuration we want to use when fetching the model over the network.
+There are many different use cases for retrieving models over the network, each with their own requirements. The EMF model abstraction uses a `.hawkmodel` model access descriptor to specify the exact configuration we want to use when fetching the model over the network. `.hawkmodel` files can be opened by any EMF-compatible tool and operate just like a regular model.
 
 To simplify the creation and maintenance of these `.hawkmodel` files, an Eclipse-based editor is provided in the "Remote Hawk EMF Model UI Feature". The editor is divided into three tabs: a form-based tab for editing most aspects of the descriptor in a controlled manner, another form-based tab for editing the effective metamodel to limit the contents of the model, and a text-based tab for editing the descriptor directly.
 
@@ -71,3 +71,22 @@ The main form-based tab is divided into three sections:
   `watchGraphChanges` operation and an Apache Artemis queue of a certain durability. In order to
   allow the server to recognize users that reconnect after a connection loss, a unique client ID
   should be provided.
+
+### Effective metamodel tab
+
+The effective metamodel editor tab presents a table that lists all the metamodels registered in the selected remote Hawk instance, their types, and their features (called "slots" by the Hawk API). It is structured as a tree with three levels, with the metamodels at the root level, the types inside the metamodels, and their slots inside the types.
+
+![Effective metamodel editor](https://raw.githubusercontent.com/mondo-project/mondo-hawk/master/docs/hawk-emm-editor.png)
+
+The implicit default is that all metamodels are completely included, but users can manually include or exclude certain metamodels, types or slots within the types. This can be done through drop-down selection lists on the "State" column of the table, or through the buttons on the right of the table:
+
+* "Include all" resets the entire table to the default state of implicitly including everything.
+* "Exclude all" resets the entire table to excluding all metamodels.
+* "Exclude" and "Include" only change the state of the currently selected element.
+* "Reset" returns the currently selected element to the "Default" state.
+
+The effective metamodel is saved as part of the `.hawkmodel` file, and uses both inclusion and exclusion rules to remain as compact as possible (as it will need to be sent over the network). The rules work as follows:
+
+* A metamodel is included if it is "Included", or if it has the "Default" state and no metamodels are explicitly "Included".
+* A type is included if it is not "Excluded" and its metamodel is included.
+* A slot is included if it is not "Excluded" and its type is included.
