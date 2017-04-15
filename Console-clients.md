@@ -86,8 +86,8 @@ The Users API has its own set of commands, which can be listed through `usersHel
 | usersHelp | Lists all the available commands for Users  |
 | usersConnect <url> [username] [password] | Connects to a Thrift endpoint  |
 | usersDisconnect | Disconnects from the current Thrift endpoint  |
-| usersAdd <username> <realname> <isAdmin: true|false> [password] | Adds the user to the database  |
-| usersUpdateProfile <username> <realname> <isAdmin: true|false> | Changes the personal information of a user  |
+| usersAdd <username> <realname> <isAdmin: true\|false> [password] | Adds the user to the database  |
+| usersUpdateProfile <username> <realname> <isAdmin: true\|false> | Changes the personal information of a user  |
 | usersUpdatePassword <username> [password] | Changes the password of a user  |
 | usersRemove <username> | Removes a user  |
 | usersCheck <username> [password] | Validates credentials |
