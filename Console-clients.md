@@ -10,7 +10,7 @@ You can use the `hawkHelp` command to list all the available commands.
 
 | Name | Description |
 | ---- | ----------- |
-| hawkConnect <url> [username] [password] | Connects to a Thrift endpoint (guesses the protocol from the URL) |
+| hawkConnect \<url\> [username] [password] | Connects to a Thrift endpoint (guesses the protocol from the URL) |
 | hawkDisconnect | Disconnects from the current Thrift endpoint |
 
 ### Managing Hawk indexer instances
