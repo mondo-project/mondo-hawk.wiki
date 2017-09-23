@@ -5,6 +5,8 @@ We have several screencasts that show how to use Hawk and work on its code:
 * [Running of basic operations](https://www.youtube.com/watch?v=hQbkA0jmBTY)
 * [Use of advanced features](https://www.youtube.com/watch?v=pGL2-lJ0HAg)
 * [Download and configuration of Hawk onto a fresh Eclipse Luna (Modeling Tools) distribution](https://www.youtube.com/watch?v=d_DqR-0v_4s)
+* [How to use Hawk to add Modelio metamodel(s)](https://www.youtube.com/watch?v=63kg62HxgD4)
+* [Use Hawk Server to auto-configure & start Hawk Instances](https://www.youtube.com/watch?v=swAgG8v-lLU)
 
 # Papers
 
@@ -13,3 +15,4 @@ We have several screencasts that show how to use Hawk and work on its code:
 * [Towards Scalable Querying of Large-Scale Models](http://link.springer.com/chapter/10.1007%2F978-3-319-09195-2_3)
 * [Evaluation of Contemporary Graph Databases for Efficient Persistence of Large-Scale Models](http://www.jot.fm/contents/issue_2014_07/article3.html)
 * [Towards Incremental Updates in Large-Scale Model Indexes](http://link.springer.com/chapter/10.1007%2F978-3-319-21151-0_10)
+* [Stress-testing remote model querying APIs for relational and graph-based stores](http://dx.doi.org/10.1007/s10270-017-0606-9)
