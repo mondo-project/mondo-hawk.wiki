@@ -6,7 +6,7 @@ Type | Role | Current implementations
 ---- | ---- | -----------------------
 Change listeners | React to changes in the graph produced by the updaters | Tracing, Validation
 Graph backends | Integrate database technologies | [Neo4j](http://neo4j.com/), [OrientDB](http://orientdb.com/)
-Model drivers | Integrate modelling technologies | [Ecore](https://eclipse.org/modeling/emf/), [BPMN](http://www.bpmn.org/), [Modelio](https://www.modelio.org/) (EXML-based) and [IFC2x3/IFC4](http://www.buildingsmart-tech.org/specifications/ifc-overview)
+Model drivers | Integrate modelling technologies | [Ecore](https://eclipse.org/modeling/emf/), [BPMN](http://www.bpmn.org/), [Modelio](https://www.modelio.org/) and [IFC2x3/IFC4](http://www.buildingsmart-tech.org/specifications/ifc-overview)
 Query languages | Translate high-level queries into efficient graph queries | [Epsilon Object Language](http://www.eclipse.org/epsilon/doc/eol/), OrientDB SQL
 Updaters | Update the graph based on the detected changes in the models and metamodels | Built-in
 VCS managers | Integrate file-based model repositories | Local folders, [SVN](https://subversion.apache.org/) repos, Eclipse workspaces, HTTP files
@@ -91,10 +91,10 @@ Driver | Extensions
 ------ | ----------
 EMF | `.xmi`, `.model`, any extensions in the EMF extension factory map that use `XMIResourceFactoryImpl`, any extensions mentioned through the `org.hawk.emf.model.extraExtensions` Java system property (e.g. `-Dorg.hawk.emf.model.extraExtensions=.railway,.rail`).
 BPMN | `.bpmn`, `.bpmn2`.
-Modelio (EXML-based) | `.exml`, `.ramc`.
+Modelio | `.exml`, `.ramc`. Parses `mmversion.dat` internally for metadata.
 IFC | `.ifc`, `.ifcxml`, `.ifc.txt`, `.ifcxml.txt`, `.ifc.zip`, `.ifczip`.
 
-The EMF driver in Hawk can parse `.xmi` and `.model` files any extensions that have been registered through the standard EMF extension point. Support for more extensions can be manually added by extending `eclipse.ini` with an extra line of the form `-Dorg.hawk.emf.model.extraExtensions=.railway,.rail`. The BPMN driver can parse `.bpmn` and `.bpmn2` files
+The EMF driver in Hawk can parse `.xmi` and `.model` files any extensions that have been registered through the standard EMF extension point. Support for more extensions can be manually added by extending `eclipse.ini` with an extra line of the form `-Dorg.hawk.emf.model.extraExtensions=.railway,.rail`. The BPMN driver can parse `.bpmn` and `.bpmn2` files.
 
 # Managing indexed attributes
 
