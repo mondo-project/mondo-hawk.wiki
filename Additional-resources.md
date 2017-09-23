@@ -19,4 +19,4 @@ We have several screencasts that show how to use Hawk and work on its code:
 
 # Related tools
 
-* [HawkQuery SMM MEASURE library](https://github.com/Orjuwan-alwadeai/HawkQuerySMMMMeasureLib) allows using Hawk servers as metric providers for the MEASURE platform.
+* The [HawkQuery SMM MEASURE library](https://github.com/Orjuwan-alwadeai/HawkQuerySMMMMeasureLib) allows using Hawk servers as metric providers for the MEASURE platform.
