@@ -16,3 +16,7 @@ We have several screencasts that show how to use Hawk and work on its code:
 * [Evaluation of Contemporary Graph Databases for Efficient Persistence of Large-Scale Models](http://www.jot.fm/contents/issue_2014_07/article3.html)
 * [Towards Incremental Updates in Large-Scale Model Indexes](http://link.springer.com/chapter/10.1007%2F978-3-319-21151-0_10)
 * [Stress-testing remote model querying APIs for relational and graph-based stores](http://dx.doi.org/10.1007/s10270-017-0606-9)
+
+# Related tools
+
+* [HawkQuery SMM MEASURE library](https://github.com/Orjuwan-alwadeai/HawkQuerySMMMMeasureLib) allows using Hawk servers as metric providers for the MEASURE platform.
