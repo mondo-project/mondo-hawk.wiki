@@ -6,7 +6,7 @@ Type | Role | Current implementations
 ---- | ---- | -----------------------
 Change listeners | React to changes in the graph produced by the updaters | Tracing, Validation
 Graph backends | Integrate database technologies | [Neo4j](http://neo4j.com/), [OrientDB](http://orientdb.com/)
-Model drivers | Integrate modelling technologies | [Ecore](https://eclipse.org/modeling/emf/), [BPMN](http://www.bpmn.org/), [Modelio](https://www.modelio.org/) (XMI- or EXML-based) and [IFC2x3/IFC4](http://www.buildingsmart-tech.org/specifications/ifc-overview)
+Model drivers | Integrate modelling technologies | [Ecore](https://eclipse.org/modeling/emf/), [BPMN](http://www.bpmn.org/), [Modelio](https://www.modelio.org/) (EXML-based) and [IFC2x3/IFC4](http://www.buildingsmart-tech.org/specifications/ifc-overview)
 Query languages | Translate high-level queries into efficient graph queries | [Epsilon Object Language](http://www.eclipse.org/epsilon/doc/eol/), OrientDB SQL
 Updaters | Update the graph based on the detected changes in the models and metamodels | Built-in
 VCS managers | Integrate file-based model repositories | Local folders, [SVN](https://subversion.apache.org/) repos, Eclipse workspaces, HTTP files
@@ -65,11 +65,11 @@ After creating the index, the next step is to register the metamodels of the mod
 
 ![Hawk configure dialog](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/img/hawk_metamodels.png)
 
-The configure dialog has several tabs. For managing metamodels, we need to go to the "Metamodels" tab. It will list the URIs of the currently registered metamodels. If a metamodel we need is not listed there, we can use the "Add" button to provide Hawk with the appropriate file to be indexed (e.g. the `.ecore` file for EMF-based models). We can also "Remove" metamodels: this will remove all dependent models and metamodels as well.
+The configure dialog has several tabs. For managing metamodels, we need to go to the "Metamodels" tab. It will list the URIs of the currently registered metamodels. If a metamodel we need is not listed there, we can use the "Add" button to provide Hawk with the appropriate file to be indexed (e.g. the `.ecore` file for EMF-based models, or the `metamodel-descriptor.xml` for Modelio-based models). We can also "Remove" metamodels: this will remove all dependent models and metamodels as well.
 
-To try out Hawk, we recommend adding the [JDTAST.ecore](https://raw.githubusercontent.com/mondo-project/mondo-hawk/master/org.hawk.emf/src/org/hawk/emf/metamodel/examples/single/JDTAST.ecore) metamodel, which was used in the [GraBaTs 2009 case study from AtlanMod](http://www.emn.fr/z-info/atlanmod/index.php/GraBaTs_2009_Case_Study).
+To try out Hawk, we recommend adding the [JDTAST.ecore](https://raw.githubusercontent.com/mondo-project/mondo-hawk/master/org.hawk.emf/src/org/hawk/emf/metamodel/examples/single/JDTAST.ecore) metamodel, which was used in the [GraBaTs 2009 case study from AtlanMod](http://www.emn.fr/z-info/atlanmod/index.php/GraBaTs_2009_Case_Study). For Modelio metamodels, use the [metamodel-descriptor.xml](https://github.com/mondo-project/mondo-hawk/raw/master/tests/org.hawk.modelio.exml.tests/resources/metamodel/metamodel_descriptor.xml) for Modelio 3.6.
 
-_Note:_ the EMF driver can parse regular Ecore metamodels with the `.ecore` extension, and the Modelio driver can parse UML profiles with the `.profile.xmi` extension. If you'd like to parse a `.profile.xmi` metamodel without the Modelio driver, add a line to your `eclipse.ini` file with `-Dorg.hawk.emf.metamodel.extraExtensions=.profile.xmi`.
+_Note:_ the EMF driver can parse regular Ecore metamodels with the `.ecore` extension.
 
 # Managing repositories
 
@@ -91,7 +91,6 @@ Driver | Extensions
 ------ | ----------
 EMF | `.xmi`, `.model`, any extensions in the EMF extension factory map that use `XMIResourceFactoryImpl`, any extensions mentioned through the `org.hawk.emf.model.extraExtensions` Java system property (e.g. `-Dorg.hawk.emf.model.extraExtensions=.railway,.rail`).
 BPMN | `.bpmn`, `.bpmn2`.
-Modelio (XMI-based) | `.modelio.zip`.
 Modelio (EXML-based) | `.exml`, `.ramc`.
 IFC | `.ifc`, `.ifcxml`, `.ifc.txt`, `.ifcxml.txt`, `.ifc.zip`, `.ifczip`.
 
