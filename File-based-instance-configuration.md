@@ -1,12 +1,11 @@
-Hawk server includes an API to add Hawk instances that are used to index and query models. The configuration engine allows the server to create and configure Hawk instances as per user-created configuration files. The server should be ready to receive user queries upon startup without any interaction from user or clients. 
-Upon startup, Hawk server reads and parses configuration files, and then it creates/updates hawk instances as per configuration files. 
+The server includes an API to manage Hawk instances, but sometimes you may prefer to set up those instances using plain old files. The server will be ready to receive user queries upon startup without any interaction from user or clients. Upon startup, the Hawk server reads and parses configuration files, and then it creates instances according to the configuration files.
 
-NOTE: the Hawk server no longer writes to configuration files. If an instance configuration changes during operation, this configuration is persisted through the current HawkConfig mechanism. Configuration files will not overwrite any of the changed settings. The only exception is the polling min/max which will revert to config file settings if a server is restarted.
+NOTE: currently these configuration files are not updated on shutdown. If an instance configuration changes, this configuration is persisted through the Eclipse configuration area. The configuration files will not overwrite any of the changed settings either, except for the polling intervals (minimum and maximum).
 
 # Format
 
-Configuration files are XML files that define hawk instance name and its configuration. An XML schema can be found at
-[HawkServerConfigurationSchema.xsd](https://github.com/Orjuwan-alwadeai/mondo-hawk/releases/download/v1.1.0-201708-interim/HawkServerConfigurationSchema.xsd). A sample configuration file can be found at [Sample Configuration File](https://github.com/Orjuwan-alwadeai/mondo-hawk/releases/download/v1.1.0-201708-interim/Sample_config_file.xml)
+Configuration files are XML files that define the name of the instance and its configuration. The XML Schema can be found at
+[HawkServerConfigurationSchema.xsd](https://github.com/Orjuwan-alwadeai/mondo-hawk/releases/download/v1.1.0-201708-interim/HawkServerConfigurationSchema.xsd). A sample configuration file can be found at [Sample Configuration File](https://github.com/Orjuwan-alwadeai/mondo-hawk/releases/download/v1.1.0-201708-interim/Sample_config_file.xml).
 
 The XML should include the following elements:
 
@@ -117,4 +116,4 @@ You can follow [this video tutorial](https://youtu.be/swAgG8v-lLU), or alternati
 
 * Deleting configuration files from the directory will not delete instances from the server. However, the server will not start those instances.
 
-* To test Hawk server with Measure Platform, refer to [Using HawkQueryMeasure to query Hawk instance running in Hawk Server](https://github.com/Orjuwan-alwadeai/HawkQuerySMMMMeasureLib/wiki/Using-HawkQueryMeasure--to-query-Hawk-instance-running-in-Hawk-Server)
+* To test Hawk server with the MEASURE platform, refer to [Using HawkQueryMeasure to query Hawk instance running in Hawk Server](https://github.com/Orjuwan-alwadeai/HawkQuerySMMMMeasureLib/wiki/Using-HawkQueryMeasure--to-query-Hawk-instance-running-in-Hawk-Server)
