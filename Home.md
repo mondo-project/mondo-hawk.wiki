@@ -22,6 +22,7 @@ Hawk is a model indexing solution that can take models written with various tech
 * [[Console client]]
 * [[Eclipse-based clients]]
 * [[File-based instance configuration]]
+* [[Hawk server logging]]
 
 # Developers
 
