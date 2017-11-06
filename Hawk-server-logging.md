@@ -2,7 +2,7 @@ Logging in Hawk is done through the [Logback](https://logback.qos.ch/) library. 
 
 A typical configuration with Hawk logging at the DEBUG level, with time-based rolling and all messages going to the `hawk.log` file would look as follows:
 
-```
+```xml
 <configuration>
 	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
 		<layout class="ch.qos.logback.classic.PatternLayout">
