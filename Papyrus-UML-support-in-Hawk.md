@@ -26,4 +26,3 @@ Since UML profiles can be versioned, Hawk will register version `X.Y.Z` of profi
 If a new version of the UML profile is created, you will need to register the `.profile.uml` file again with Hawk before it can index models that use that version of the profile. Hawk treats entities of different versions of the same profile as entirely different types.
 
 In terms of implementation details, Hawk takes advantage of the fact that `.profile.uml` files contain a collection of Ecore `EPackages`. Hawk simply adds the `/X.Y.Z` version suffix to their namespace URI, and otherwise leaves them untouched.
-
