@@ -8,7 +8,7 @@ Hawk is a model indexing solution that can take models written with various tech
 * [[Basic concepts and usage]]
 * [[Example queries on XMI-based UML models]]
 * [[Example queries on Modelio-based UML models]]
-* [[Papyrus UML profile support in Hawk]]
+* [[Papyrus UML support in Hawk]]
 * [[Browsing local graphs as EMF models]]
 * [[Advanced properties on model elements]]
 * [[Meta-level queries in Hawk]]
