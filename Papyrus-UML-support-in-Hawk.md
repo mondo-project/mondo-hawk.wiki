@@ -26,3 +26,25 @@ Since UML profiles can be versioned, Hawk will register version `X.Y.Z` of profi
 If a new version of the UML profile is created, you will need to register the `.profile.uml` file again with Hawk before it can index models that use that version of the profile. Hawk treats entities of different versions of the same profile as entirely different types.
 
 In terms of implementation details, Hawk takes advantage of the fact that `.profile.uml` files contain a collection of Ecore `EPackages`. Hawk simply adds the `/X.Y.Z` version suffix to their namespace URI, and otherwise leaves them untouched.
+
+Example: using Hawk to index all UML models in an Eclipse workspace
+----
+
+We will show how Hawk can be used to index all the UML models in an Eclipse workspace, including those that have custom profiles applied to them. To illustrate our approach, we will use [these toy models](https://github.com/mondo-project/mondo-hawk/raw/gh-pages/examples/models/profiles/specialThings.zip). We assume that you have installed Hawk into your Eclipse instance, following the steps in [[this wiki page|Installation]].
+
+### Models
+
+The model is a very simple UML class diagram:
+
+![Sample UML class diagram](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/examples/models/profiles/02-model.png)
+
+It only has two classes, one of which has the `<<Special>>` stereotype with a `priority` property equal to 23. This value is not shown in the diagram, but it can be checked from the "Profile" page of the "Properties" view when the class is selected.
+
+The profile including the `<<Special>>` stereotype is also very simple:
+
+![Sample UML profile](https://raw.githubusercontent.com/mondo-project/mondo-hawk/gh-pages/examples/models/profiles/01-model.profile.png)
+
+The diagram imports the `Class` UML metaclass, and then extends it with the `<<Special>>` stereotype.
+
+### Setting up Hawk
+
