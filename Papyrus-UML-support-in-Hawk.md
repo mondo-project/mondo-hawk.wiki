@@ -108,9 +108,44 @@ We will see a dialog like this one, with all fields empty:
 
 Enter the query `return Class.all.name;` and click on the "Run Query" button. This query lists the names of all the classes indexed so far by Hawk. You will notice that we obtain these results:
 
-      [E, T, MyClass, Special, V, NotSoSpecial, Stereotype1, K, E]
+    [E, T, MyClass, Special, V, NotSoSpecial, Stereotype1, K, E]
 
 The E/T/V/K/E classes came from the predefined UML libraries. If you want only the results from your workspace, you must tell Hawk through the "Context Repositories" field, by entering `platform:/resource`. This is the base URI used by Hawk to identify all the files in your workspace. Click on "Run Query" again, and you should obtain the results shown in the screenshot:
 
-      [MyClass, Stereotype1, Special, NotSoSpecial]
+    [MyClass, Stereotype1, Special, NotSoSpecial]
 
+Note how the query also returns the classes in the profile. Should you want to avoid this, you can either use the "Context Files" field (`*model.uml` will do this) to further restrict the scope of the query.
+
+### Finding UML objects by stereotype
+
+If you would like to find all applications of stereotype `X`, you can simply use `X.all` and then use `base_Metaclass` to find the object that was annotated with that stereotype. For instance, this query will find the name of all the classes that had the `<<Special>>` stereotype applied to them:
+
+    return Special.all.base_Class.name;
+
+You will get:
+
+    [MyClass]
+
+You can also access stereotype properties:
+
+    return Special.all.collect(s|
+      Sequence { s.priority, s.base_Class.name }
+    ).asSequence;
+
+This will produce:
+
+    [[23, MyClass]]
+
+### Finding stereotype applications from the UML object
+
+If you want to go the other way around, you can use reverse reference navigation on those `base_X` references to find the stereotypes that have been applied to a UML object:
+
+    return Class.all
+      .selectOne(s|s.name = 'MyClass')
+      .revRefNav_base_Class
+      .collect(st|Model.getTypeOf(st))
+      .name;
+
+This would produce:
+
+    [Special]
