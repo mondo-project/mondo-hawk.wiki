@@ -4,7 +4,7 @@ These instructions are from a clean download of an Eclipse Luna Modelling distri
 2. Open the `org.hawk.targetplatform/org.hawk.targetplatform.target` file, wait for the target definition to be resolved and click on `Set as Target Platform`.
 3. Close the `_hawk_runtime_example` project (it is an example project running Hawk in standalone mode) if you do not need it.
 4. Install [IvyDE](https://ant.apache.org/ivy/ivyde/) into your Eclipse instance, right click on `org.hawk.neo4j-v2.dependencies` and use "Ivy > Retrieve 'dependencies'". The libraries should appear within `Referenced Libraries`.
-5. Use IvyDE in the same way for the `org.hawk.orientdb` project.
+5. Use IvyDE in the same way for the `org.hawk.orientdb` and `org.hawk.greycat` projects.
 6. Download the dependencies mentioned in `org.hawk.ifc/lib/README.txt`.
 7. Force a full rebuild with `Project > Clean... > Clean all projects` if you still have errors.
 
