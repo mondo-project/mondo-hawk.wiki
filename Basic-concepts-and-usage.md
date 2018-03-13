@@ -71,6 +71,8 @@ To try out Hawk, we recommend adding the [JDTAST.ecore](https://raw.githubuserco
 
 _Note:_ the EMF driver can parse regular Ecore metamodels with the `.ecore` extension.
 
+_Note:_ regarding the Modelio `metamodel-descriptor.xml` files, you can find those as part of the [Modelio source code](http://forge.modelio.org/projects/modelio3-development-app/repository/show/branches/modelio3.7/platform.core/metamodel.implementation/res/migration).
+
 # Managing repositories
 
 Having added the metamodels of the models to be indexed, the following step is to add the repositories to be indexed. To do so, go to the "Indexed Locations" tab of the Hawk configure dialog, and use the "Add" button. Hawk will present the following dialog:
