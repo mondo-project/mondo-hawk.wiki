@@ -19,6 +19,10 @@ We have several screencasts that show how to use Hawk and work on its code:
 * [Integration of a graph-based model indexer in commercial modelling tools](https://dl.acm.org/citation.cfm?doid=2976767.2976809)
 * [Integration of Hawk for Model Metrics into the MEASURE Platform](https://doi.org/10.5220/0006732207190730)
 
+# Slides
+
+* [Hawk: indexado de modelos en bases de datos NoSQL](https://bitbucket.org/bluezio/hawk-cadiz2018/overview) - 90 minute slides in Spanish about the MONDO project and Hawk
+
 # Related tools
 
 * The [HawkQuery SMM MEASURE library](https://github.com/Orjuwan-alwadeai/HawkQuerySMMMMeasureLib) allows using Hawk servers as metric providers for the MEASURE platform.
