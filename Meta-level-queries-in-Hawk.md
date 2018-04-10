@@ -1,4 +1,4 @@
-Hawk extends the regular EOL facilities to be able to query the metamodels registered within the instance:
+Hawk extends the regular EOL facilities to be able to query the metamodels registered within the instance, and perform some global model queries more efficiently:
 
 * `Model.types` lists all the types registered in Hawk (`EClass` instances for EMF).
 * `Model.metamodels` lists all the metamodels registered in Hawk (`EPackage` instances for EMF).
@@ -6,6 +6,7 @@ Hawk extends the regular EOL facilities to be able to query the metamodels regis
 * `Model.getTypeOf(obj)` retrieves the type of the object `obj`.
 * `Model.getFileOf(obj)` retrieves the first file containing the object `obj`.
 * `Model.getFilesOf(obj)` retrieves all the files containing the object `obj`.
+* `Model.getAllOf(mmURI, typeName, filePatterns)` finds all the instances of a certain type in a certain metamodel within the files specified through the comma-separated list of patterns. Patterns can be specific files (`/a/b.xmi`) or use wildcards (`/a/*` or `/a/*/b/c.xmi').
 
 For a metamodel `mm`, these attributes are available:
 
