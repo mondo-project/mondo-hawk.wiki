@@ -13,6 +13,7 @@ Hawk is a model indexing solution that can take models written with various tech
 * [[Advanced properties on model elements]]
 * [[Meta-level queries in Hawk]]
 * [[Additional resources]]
+* [[Oomph and Hawk]]
 
 # Hawk Server
 
