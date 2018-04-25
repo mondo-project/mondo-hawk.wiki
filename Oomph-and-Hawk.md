@@ -1,4 +1,4 @@
-Oomph has a feature that synchronizes preferences across workspaces:
+[Oomph](https://projects.eclipse.org/projects/tools.oomph) has a feature that synchronizes preferences across workspaces:
 
 https://bugs.eclipse.org/bugs/show_bug.cgi?id=490549
 
