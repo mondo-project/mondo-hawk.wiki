@@ -1,6 +1,7 @@
 When querying through EOL, we can access several extra properties on any model element:
 
-* `eContainer`: returns the model element that contains this one, or `null` if it does not have a container.
+* `eContainer`: returns the model element that contains this one, or fails if it does not have a container.
+* `eContainers`: safer version of `eContainer` which returns a single-element collection with the model element that contains this one, or an empty collection if it does not have a container. Useful for closures.
 * `eContents`: returns a collection with all the model elements contained within this one.
 * `hawkFile`: returns a string with the repository paths of the files that this model element belongs to, separated by ";".
 * `hawkFiles`: returns a collection with the repository paths of all the files that this model element belongs to.
