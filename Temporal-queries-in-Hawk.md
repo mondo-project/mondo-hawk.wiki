@@ -6,7 +6,7 @@ The latest versions of Hawk have the capability to index every version of all th
 
 If you meet these constraints, you can index a SVN repository with models and Hawk will turn the full history of every model into an integrated temporal graph database, or index a workspace/local folder and have Hawk remember the history of every model from then onwards. You will be able to query this temporal graph through an extension of Hawk's EOL dialect.
 
-This functionality was first discussed in our [MRT 2018](http://st.inf.tu-dresden.de/MRT18/) paper (to be published), "Reflecting on the past and the present with temporal graph-based models").
+This functionality was first discussed in our [MRT 2018](http://st.inf.tu-dresden.de/MRT18/) paper (accepted and to be published), "Reflecting on the past and the present with temporal graph-based models".
 
 Data model
 ---
