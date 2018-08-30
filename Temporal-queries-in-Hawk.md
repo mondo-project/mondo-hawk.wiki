@@ -2,6 +2,7 @@ The latest versions of Hawk have the capability to index every version of all th
 
 * You must be using a time-aware backend (currently, Greycat).
 * You must be using the time-aware updater (TimeAwareModelUpdater) and not the standard one.
+* You must be using the time-aware indexer and not the standard one.
 * You must query the index with a time-aware query language (TimeAwareEOLQueryEngine).
 
 If you meet these constraints, you can index a SVN repository with models and Hawk will turn the full history of every model into an integrated temporal graph database, or index a workspace/local folder and have Hawk remember the history of every model from then onwards. You will be able to query this temporal graph through an extension of Hawk's EOL dialect.
