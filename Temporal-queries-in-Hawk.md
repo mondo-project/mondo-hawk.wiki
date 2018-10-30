@@ -3,7 +3,7 @@ The latest versions of Hawk have the capability to index every version of all th
 * You must be using a time-aware backend (currently, Greycat).
 * You must be using the time-aware updater (TimeAwareModelUpdater) and not the standard one.
 * You must be using the time-aware indexer factory and not the standard one (TimeAwareHawkFactory).
-* You must query the index with a time-aware query language (TimeAwareEOLQueryEngine).
+* You must query the index with a time-aware query language (TimeAwareEOLQueryEngine or TimelineEOLQueryEngine).
 
 If you meet these constraints, you can index a SVN repository with models and Hawk will turn the full history of every model into an integrated temporal graph database, or index a workspace/local folder and have Hawk remember the history of every model from then onwards. You will be able to query this temporal graph through an extension of Hawk's EOL dialect.
 
@@ -32,6 +32,11 @@ The actual primitives are quite simple. In the time-aware dialect of Hawk, types
 * `x.next`, `x.prev`/`x.previous`: next / previous version
 * `x.time`: version timepoint
 
+The `Model` global reference is also extended with new operations:
+
+* `Model.allInstancesNow` returns all instances of the model at the timepoint equal to current system time.
+* `Model.allInstancesAt(timepoint)` returns all instances of the model at the specified timepoint, measured in the integer amount of milliseconds elapsed since the epoch.
+
 Some examples
 ---
 
@@ -54,3 +59,10 @@ return X.latest.all.select(x|x.versions.exists(vx|vx.y > 0));
 ```
 
 More advanced queries can be found in the [Git repository for the MRT 2018 experiment tool](https://gitlab.com/a.garcia-dominguez/hawk-mrt2018/tree/master/code/uk.ac.aston.mrt2018.queries).
+
+Timeline queries
+---
+
+If you want to obtain the results of a certain query for all versions of a model, you can use the TimelineEOLQueryEngine instead. This operates by repeating the same query while changing the global timepoint of the graph, so you can write your query as a normal one and see how it evolves over time. For instance, if using `return Model.allInstances.size;`, you would see how the number of instances evolved over the various versions of the graph.
+
+NOTE: due to current implementation restrictions, this will only process versions where type nodes changed (i.e. objects were created or deleted). We plan to lift this restriction in the near future.
