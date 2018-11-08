@@ -23,6 +23,7 @@ We have several screencasts that show how to use Hawk and work on its code:
 # Slides
 
 * [Hawk: indexado de modelos en bases de datos NoSQL](https://bitbucket.org/bluezio/hawk-cadiz2018/overview) - 90 minute slides in Spanish about the MONDO project and Hawk
+* [MODELS18 tutorial on NeoEMF and Hawk](https://github.com/SOM-Research/hawk-neoemf-models-2018-tutorial)
 
 # Related tools
 
