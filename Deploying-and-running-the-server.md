@@ -22,7 +22,7 @@ You may now use the Thrift APIs as normal. If you need to make any tweaks, conti
 
 You will notice that the `.ini` file has quite a few different options defined, in addition to the JVM options defined with `-vmargs`. We will analyze them in this section.
 
-* `-console` allows us to use the OSGi console to manage Hawk instances.
+* `-console` allows us to use the OSGi console to manage Hawk instances. You may want to add a line after this one with a port you may be able to `telnet` to: under a Telnet connection, command completion, history-based command editing and other conveniences will be available.
 * `-consoleLog` plugs Eclipse logging into the console, for following what is going with the server.
 * `-Dartemis.security.enabled=false` disables the Shiro security realm for the embedded Artemis server. Production environments should set this to `true`.
 * `-Dhawk.artemis.host=localhost` has Artemis listening only on 127.0.0.1. You should change this to the IP address or hostname of the network interface that you want Artemis to listen on. 
