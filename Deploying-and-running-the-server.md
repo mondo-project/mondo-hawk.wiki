@@ -38,6 +38,14 @@ You will notice that the `.ini` file has quite a few different options defined, 
 * `-XX:+UseG1GC` (part of `-vmargs`) improves garbage collection in OrientDB and Neo4j.
 * `-XX:+UseStringDeduplication` (part of `-vmargs` as well) noticeably reduces memory use in OrientDB.
 
+You may want to use `-vm` before `-vmargs` if you want to use a specific JVM in your system, rather than the one available through the `PATH` environment variable. You would need to do something like this, with `-vm` and the path to the `java` executable in different lines:
+
+```
+-vm
+/path/to/java/executable
+-vmargs
+...
+```
 
 Concerns for production environments
 ------------------------------------
@@ -115,3 +123,24 @@ You'll be prompted for the key store password three times: two by Jetty and once
 -Dorg.eclipse.equinox.http.jetty.ssl.keypassword=secureexample
 -Dorg.eclipse.equinox.http.jetty.ssl.password=secureexample
 ```
+
+Installing custom plugins into the server
+-----------------------------------------
+
+The server comes with a predefined set of plugins. If you would like to install additional plugins into the server (for instance, a new backend of your own making, or a custom model parser), you should use the [p2 director application](https://help.eclipse.org/kepler/index.jsp?topic=/org.eclipse.platform.doc.isv/guide/p2_director.html). While the [p2 console commands](https://wiki.eclipse.org/Equinox/p2/Console_Users_Guide) are available from the Hawk server, the p2 director application is smarter about how to solve things (e.g. by upgrading existing plugins) and is more reliable.
+
+As an example, if you would like to use the director's `-installIU` command to add new features to your server deployment, you would run a command like this from a separate Eclipse installation:
+
+```
+./eclipse \
+  -application org.eclipse.equinox.p2.director
+  -repository list,of,update,site,URLs \
+  -installIU name.of.feature.feature.group/version,... \
+  -destination /path/to/hawk/server/directory
+```
+
+To find out which feature to install, you could either inspect the `features` folder of the update site(s) manually, or you could use the p2 console commands. The latter approach would work as follows:
+
+1. From within the console, use `provaddrepo URL` to add the repository to the p2 provisioner. This may take a while to complete for large composite update sites.
+2. Use `provlg URL` to list the feature groups that you may install from the update site at that URL, and their versions.
+3. In theory, you should be able to use `provinstall FEATURE VERSION` to install it, but we have found the p2 director `-installIU` approach to be more reliable. `provinstall` can sometimes fail with no useful debug messages, unfortunately.
