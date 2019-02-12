@@ -2,6 +2,83 @@
 
 ## Services
 
+### Users
+
+The majority of service operations provided by the server
+        require user authentication (indicated in the top-left
+		cell of each operation table) to prevent unaccountable use.
+		As such, the platform needs to provide basic user management service operations
+		for creating, updating and deleting user accounts. When handling passwords, only SSL should be used, as otherwise they could be intercepted.
+
+
+#### Users.createUser ####
+
+Creates a new platform user.
+
+Returns `void`.  Takes these parameters:
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| username  | string | A unique identifier for the user. | 
+| password  | string | The desired password. | 
+| profile  | UserProfile | The profile of the user. | 
+
+May throw these exceptions:
+
+| Name | Documentation |
+| ---- | ------------- |
+| UserExists | The specified username already exists. |
+
+#### Users.updateProfile ####
+
+Updates the profile of a platform user.
+
+Returns `void`.  Takes these parameters:
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| username  | string | The name of the user to update the profile of. | 
+| profile  | UserProfile | The updated profile of the user. | 
+
+May throw these exceptions:
+
+| Name | Documentation |
+| ---- | ------------- |
+| UserNotFound | The specified username does not exist. |
+
+#### Users.updatePassword ####
+
+Updates the password of a platform user.
+
+Returns `void`.  Takes these parameters:
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| username  | string | The name of the user to update the profile of. | 
+| newPassword  | string | New password to be set. | 
+
+May throw these exceptions:
+
+| Name | Documentation |
+| ---- | ------------- |
+| UserNotFound | The specified username does not exist. |
+
+#### Users.deleteUser ####
+
+Deletes a platform user.
+
+Returns `void`.  Takes these parameters:
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| username  | string | The name of the user to delete. | 
+
+May throw these exceptions:
+
+| Name | Documentation |
+| ---- | ------------- |
+| UserNotFound | The specified username does not exist. |
+
 ### Hawk
 
 The following service operations expose the capabilities of the Hawk heterogeneous model indexing framework.
@@ -20,6 +97,13 @@ Returns `void`.  Takes these parameters:
 | minimumDelayMillis  | i32 | Minimum delay between periodic synchronization in milliseconds. | 
 | maximumDelayMillis  | i32 | Maximum delay between periodic synchronization in milliseconds (0 to disable periodic synchronization). | 
 | enabledPlugins  (optional) | list<string> | List of plugins to be enabled: if not set, all plugins are enabled. | 
+| indexFactory  (optional) | string | Factory to be used: if not set, the standard LocalHawkFactory is used. | 
+
+May throw these exceptions:
+
+| Name | Documentation |
+| ---- | ------------- |
+| HawkFactoryNotFound | No Hawk factory exists with that name. |
 
 #### Hawk.listBackends ####
 
@@ -31,6 +115,11 @@ Returns `list<string>`.  Does not take any parameters.
 Lists all the Hawk plugins that can be enabled or disabled: metamodel parsers, model parsers and graph change listeners.
 
 Returns `list<string>`.  Does not take any parameters. 
+#### Hawk.listPluginDetails ####
+
+Lists all the Hawk plugins that can be enabled or disabled, with details about each of them.
+
+Returns `list<HawkPlugin>`.  Does not take any parameters. 
 #### Hawk.listInstances ####
 
 Lists the details of all Hawk instances.
@@ -157,6 +246,63 @@ May throw these exceptions:
 | HawkInstanceNotFound | No Hawk instance exists with that name. |
 | HawkInstanceNotRunning | The selected Hawk instance is not running. |
 
+#### Hawk.listTypeNames ####
+
+Lists the names of the types registered for a certain metamodel in an instance.
+
+Returns `list<string>`.  Takes these parameters:
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| hawkInstanceName  | string | The name of the Hawk instance. | 
+| metamodelURI  | string | The URI of the metamodel. | 
+
+May throw these exceptions:
+
+| Name | Documentation |
+| ---- | ------------- |
+| HawkInstanceNotFound | No Hawk instance exists with that name. |
+| HawkInstanceNotRunning | The selected Hawk instance is not running. |
+| HawkMetamodelNotFound | The selected Hawk instance does not have a metamodel with that URI. |
+
+#### Hawk.listAttributeNames ####
+
+Lists the names of the attributes in a type registered for a certain metamodel in an instance.
+
+Returns `list<string>`.  Takes these parameters:
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| hawkInstanceName  | string | The name of the Hawk instance. | 
+| metamodelURI  | string | The URI of the metamodel. | 
+| typeName  | string | The name of the type. | 
+
+May throw these exceptions:
+
+| Name | Documentation |
+| ---- | ------------- |
+| HawkInstanceNotFound | No Hawk instance exists with that name. |
+| HawkInstanceNotRunning | The selected Hawk instance is not running. |
+| HawkMetamodelNotFound | The selected Hawk instance does not have a metamodel with that URI. |
+| HawkTypeNotFound | The selected Hawk instance does not have a type with that name. |
+
+#### Hawk.listMetamodelParsers ####
+
+Lists the details of the metamodel parsers in a Hawk instance.
+
+Returns `list<MetamodelParserDetails>`.  Takes these parameters:
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| name  | string | The name of the Hawk instance. | 
+
+May throw these exceptions:
+
+| Name | Documentation |
+| ---- | ------------- |
+| HawkInstanceNotFound | No Hawk instance exists with that name. |
+| HawkInstanceNotRunning | The selected Hawk instance is not running. |
+
 #### Hawk.listQueryLanguages ####
 
 Lists the supported query languages and their status.
@@ -172,6 +318,29 @@ Returns `list<string>`.  Takes these parameters:
 Runs a query on a Hawk instance and returns a sequence of scalar values and/or model elements.
 
 Returns `QueryResult`.  Takes these parameters:
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| name  | string | The name of the Hawk instance. | 
+| query  | string | The query to be executed. | 
+| language  | string | The name of the query language used (e.g. EOL, OCL). | 
+| options  | HawkQueryOptions | Options for the query. | 
+
+May throw these exceptions:
+
+| Name | Documentation |
+| ---- | ------------- |
+| HawkInstanceNotFound | No Hawk instance exists with that name. |
+| HawkInstanceNotRunning | The selected Hawk instance is not running. |
+| UnknownQueryLanguage | The specified query language is not supported by the operation. |
+| InvalidQuery | The specified query is not valid. |
+| FailedQuery | The specified query failed to complete its execution. |
+
+#### Hawk.timedQuery ####
+
+Runs a query on a Hawk instance and returns a sequence of scalar values and/or model elements.
+
+Returns `QueryReport`.  Takes these parameters:
 
 | Name | Type | Documentation |
 | ---- | ---- | ------------- |
@@ -208,6 +377,61 @@ May throw these exceptions:
 | ---- | ------------- |
 | HawkInstanceNotFound | No Hawk instance exists with that name. |
 | HawkInstanceNotRunning | The selected Hawk instance is not running. |
+
+#### Hawk.asyncQuery ####
+
+Schedules a query to run on a Hawk instance, returning a UUID for later reference.
+
+Returns `string`.  Takes these parameters:
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| name  | string | The name of the Hawk instance. | 
+| query  | string | The query to be executed. | 
+| language  | string | The name of the query language used (e.g. EOL, OCL). | 
+| options  | HawkQueryOptions | Options for the query. | 
+
+May throw these exceptions:
+
+| Name | Documentation |
+| ---- | ------------- |
+| HawkInstanceNotFound | No Hawk instance exists with that name. |
+| HawkInstanceNotRunning | The selected Hawk instance is not running. |
+| UnknownQueryLanguage | The specified query language is not supported by the operation. |
+| InvalidQuery | The specified query is not valid. |
+
+#### Hawk.cancelAsyncQuery ####
+
+Cancels a running query in the Hawk server, freeing its resources.
+
+Returns `void`.  Takes these parameters:
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| queryID  | string | The query ID returned by asyncQuery. | 
+
+May throw these exceptions:
+
+| Name | Documentation |
+| ---- | ------------- |
+| InvalidQuery | The specified query is not valid. |
+
+#### Hawk.fetchAsyncQueryResults ####
+
+Fetches the results from a scheduled query, freeing its resources. Blocks until the query has completed.
+
+Returns `QueryReport`.  Takes these parameters:
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| queryID  | string | The query ID returned by asyncQuery. | 
+
+May throw these exceptions:
+
+| Name | Documentation |
+| ---- | ------------- |
+| InvalidQuery | The specified query is not valid. |
+| FailedQuery | The specified query failed to complete its execution. |
 
 #### Hawk.addRepository ####
 
@@ -540,124 +764,6 @@ May throw these exceptions:
 | HawkInstanceNotFound | No Hawk instance exists with that name. |
 | HawkInstanceNotRunning | The selected Hawk instance is not running. |
 
-### IFCExport
-
-IFC export facility for getting IFC models from the Hawk server.
-
-
-#### IFCExport.exportAsSTEP ####
-
-Export part of a Hawk index in IFC STEP format.
-
-Returns `IFCExportJob`.  Takes these parameters:
-
-| Name | Type | Documentation |
-| ---- | ---- | ------------- |
-| hawkInstance  | string |  | 
-| options  | IFCExportOptions |  | 
-
-#### IFCExport.getJobs ####
-
-List all the previously scheduled IFC export jobs.
-
-Returns `list<IFCExportJob>`.  Does not take any parameters. 
-#### IFCExport.getJobStatus ####
-
-Retrieve the current status of the job with the specified ID.
-
-Returns `IFCExportJob`.  Takes these parameters:
-
-| Name | Type | Documentation |
-| ---- | ---- | ------------- |
-| jobID  | string |  | 
-
-#### IFCExport.killJob ####
-
-Cancel the job with the specified ID.
-
-Returns `bool`.  Takes these parameters:
-
-| Name | Type | Documentation |
-| ---- | ---- | ------------- |
-| jobID  | string |  | 
-
-### Users
-
-The majority of service operations provided by the server
-        require user authentication (indicated in the top-left
-		cell of each operation table) to prevent unaccountable use.
-		As such, the platform needs to provide basic user management service operations
-		for creating, updating and deleting user accounts. When handling passwords, only SSL should be used, as otherwise they could be intercepted.
-
-
-#### Users.createUser ####
-
-Creates a new platform user.
-
-Returns `void`.  Takes these parameters:
-
-| Name | Type | Documentation |
-| ---- | ---- | ------------- |
-| username  | string | A unique identifier for the user. | 
-| password  | string | The desired password. | 
-| profile  | UserProfile | The profile of the user. | 
-
-May throw these exceptions:
-
-| Name | Documentation |
-| ---- | ------------- |
-| UserExists | The specified username already exists. |
-
-#### Users.updateProfile ####
-
-Updates the profile of a platform user.
-
-Returns `void`.  Takes these parameters:
-
-| Name | Type | Documentation |
-| ---- | ---- | ------------- |
-| username  | string | The name of the user to update the profile of. | 
-| profile  | UserProfile | The updated profile of the user. | 
-
-May throw these exceptions:
-
-| Name | Documentation |
-| ---- | ------------- |
-| UserNotFound | The specified username does not exist. |
-
-#### Users.updatePassword ####
-
-Updates the password of a platform user.
-
-Returns `void`.  Takes these parameters:
-
-| Name | Type | Documentation |
-| ---- | ---- | ------------- |
-| username  | string | The name of the user to update the profile of. | 
-| newPassword  | string | New password to be set. | 
-
-May throw these exceptions:
-
-| Name | Documentation |
-| ---- | ------------- |
-| UserNotFound | The specified username does not exist. |
-
-#### Users.deleteUser ####
-
-Deletes a platform user.
-
-Returns `void`.  Takes these parameters:
-
-| Name | Type | Documentation |
-| ---- | ---- | ------------- |
-| username  | string | The name of the user to delete. | 
-
-May throw these exceptions:
-
-| Name | Documentation |
-| ---- | ------------- |
-| UserNotFound | The specified username does not exist. |
-
 ## Entities
 
 
@@ -733,30 +839,6 @@ Used to configure Hawk's derived attributes (discussed in D5.3).
 | typeName | string | The name of the type to which the derived attribute belongs. |
 
 Used in: Hawk.addDerivedAttribute, Hawk.removeDerivedAttribute, Hawk.listDerivedAttributes.
-
-### EffectiveMetamodel ###
-
-Representation of a set of rules for either including or excluding certain types and/or slots within a metamodel.
-
-
-| Name | Type | Documentation |
-| ---- | ---- | ------------- |
-| slots | set<string> | Slots within the type that should be included or excluded: empty means 'all slots'. |
-| type | string | Type that should be included or excluded. |
-
-Used in: EffectiveMetamodelMap.
-
-### EffectiveMetamodelMap ###
-
-Representation of a set of rules for either including or excluding metamodels, types or slots.
-
-
-| Name | Type | Documentation |
-| ---- | ---- | ------------- |
-| metamodel | map<string,set<string>> | Types and slots within the metamodel that should be included or excluded: empty means 'all types and slots'. |
-| uri | string | Namespace URI of the metamodel. |
-
-Used in: HawkQueryOptions, IFCExportOptions.
 
 ### File ###
 
@@ -878,6 +960,19 @@ Serialized form of a model element removal event.
 
 Used in: HawkChangeEvent.
 
+### HawkPlugin ###
+
+Details about a Hawk plugin installed on the server.
+
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| category | HawkPluginCategory | Plugin category. |
+| description | string | Human-friendly description. |
+| name | string | Unique identifier. |
+
+Used in: Hawk.listPluginDetails.
+
 ### HawkQueryOptions ###
 
 Options for a Hawk query.
@@ -896,7 +991,7 @@ Options for a Hawk query.
 | includeReferences (optional) | bool | Whether to include references (true) or not (false) in model element results. |
 | repositoryPattern (optional) | string | The repository for the query (or * for all repositories). |
 
-Used in: Hawk.query, Hawk.resolveProxies, Hawk.getModel, Hawk.getRootElements.
+Used in: Hawk.query, Hawk.timedQuery, Hawk.resolveProxies, Hawk.asyncQuery, Hawk.getModel, Hawk.getRootElements.
 
 ### HawkReferenceAdditionEvent ###
 
@@ -961,33 +1056,6 @@ Serialized form of a sync start event.
 
 Used in: HawkChangeEvent.
 
-### IFCExportJob ###
-
-Information about a server-side IFC export job.
-
-
-| Name | Type | Documentation |
-| ---- | ---- | ------------- |
-| jobID | string |  |
-| message | string |  |
-| status | IFCExportStatus |  |
-
-Used in: IFCExport.exportAsSTEP, IFCExport.getJobs, IFCExport.getJobStatus.
-
-### IFCExportOptions ###
-
-Options for a server-side IFC export.
-
-
-| Name | Type | Documentation |
-| ---- | ---- | ------------- |
-| excludeRules (optional) | map<string,map<string,set<string>>> | If set and not empty, the mentioned metamodels, types and features will not be fetched. The string '*' can be used to refer to all types within a metamodel or all fields within a type. |
-| filePatterns (optional) | list<string> | The file patterns for the query (e.g. *.uml). |
-| includeRules (optional) | map<string,map<string,set<string>>> | If set and not empty, only the specified metamodels, types and features will be fetched. Otherwise, everything that is not excluded will be fetched. The string '*' can be used to refer to all types within a metamodel or all fields within a type. |
-| repositoryPattern (optional) | string | The repository for the query (or * for all repositories). |
-
-Used in: IFCExport.exportAsSTEP.
-
 ### IndexedAttributeSpec ###
 
 Used to configure Hawk's indexed attributes (discussed in D5.3).
@@ -1024,6 +1092,18 @@ The transformation is not valid: it is unparsable or inconsistent.
 | reason | string | Reason for the transformation not being valid. |
 
 
+
+### MetamodelParserDetails ###
+
+Details for a metamodel registered in a Hawk instance.
+
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| fileExtensions | set<string> | Recognised file extensions, starting with '.'. |
+| identifier | string | Type identifier. |
+
+Used in: Hawk.listMetamodelParsers.
 
 ### MixedReference ###
 
@@ -1085,6 +1165,19 @@ Captures information about source/target models of ATL transformations.
 
 Used in: InvalidModelSpec.
 
+### QueryReport ###
+
+Report from a query, including execution time and any other information we may consider later.
+
+
+| Name | Type | Documentation |
+| ---- | ---- | ------------- |
+| isCancelled | bool | Was the query cancelled?. |
+| result | QueryResult | Result of the query. |
+| wallMillis | i64 | Wall time on the server in milliseconds. |
+
+Used in: Hawk.timedQuery, Hawk.fetchAsyncQueryResults.
+
 ### QueryResult ###
 
 Union type for a scalar value, a reference to a model element, a heterogeneous
@@ -1108,19 +1201,7 @@ Inherits from: Value.
 | vShort (inherited) | i16 | 16-bit signed integer value. |
 | vString (inherited) | string | Sequence of UTF8 characters. |
 
-Used in: Hawk.query, QueryResult, QueryResultMap.
-
-### QueryResultMap ###
-
-
-
-
-| Name | Type | Documentation |
-| ---- | ---- | ------------- |
-| name | string |  |
-| value | QueryResult |  |
-
-Used in: QueryResult.
+Used in: Hawk.query, QueryResult, QueryReport, QueryResultMap.
 
 ### ReferenceSlot ###
 
@@ -1186,7 +1267,7 @@ Used in: ModelElementType.
 
 ### SlotValue ###
 
-Union type for a single scalar value or a homogeneous collection of scalar values.
+Union type for a single scalar value, a homogeneous collection of scalar values, or a collection of collections.
 
 Inherits from: Value.
 
@@ -1201,6 +1282,7 @@ Inherits from: Value.
 | vDoubles | list<double> | List of 64-bit floating point values. |
 | vInteger (inherited) | i32 | 32-bit signed integer value. |
 | vIntegers | list<i32> | List of 32-bit signed integers. |
+| vLists | list<SlotValue> | List of lists. |
 | vLong (inherited) | i64 | 64-bit signed integer value. |
 | vLongs | list<i64> | List of 64-bit signed integers. |
 | vShort (inherited) | i16 | 16-bit signed integer value. |
@@ -1208,7 +1290,7 @@ Inherits from: Value.
 | vString (inherited) | string | Sequence of UTF8 characters. |
 | vStrings | list<string> | List of sequences of UTF8 characters. |
 
-Used in: HawkAttributeUpdateEvent, AttributeSlot.
+Used in: HawkAttributeUpdateEvent, AttributeSlot, SlotValue.
 
 ### Subscription ###
 
@@ -1270,6 +1352,23 @@ Type of change within a commit.
 | UNKNOWN | Unknown type of change. | 
 | UPDATED | File was updated. | 
 
+### HawkPluginCategory ###
+
+Hawk plugin categories.
+
+| Name | Documentation |
+| ---- | ------------- |
+| BACKEND |  | 
+| GRAPH_CHANGE_LISTENER |  | 
+| INDEX_FACTORY |  | 
+| METAMODEL_INTROSPECTOR |  | 
+| METAMODEL_RESOURCE_FACTORY |  | 
+| METAMODEL_UPDATER |  | 
+| MODEL_RESOURCE_FACTORY |  | 
+| MODEL_UPDATER |  | 
+| QUERY_ENGINE |  | 
+| VCS_MANAGER |  | 
+
 ### HawkState ###
 
 One of the states that a Hawk instance can be in.
@@ -1279,18 +1378,6 @@ One of the states that a Hawk instance can be in.
 | RUNNING | The instance is running and monitoring the indexed locations. | 
 | STOPPED | The instance is stopped and is not monitoring any indexed locations. | 
 | UPDATING | The instance is updating its contents from the indexed locations. | 
-
-### IFCExportStatus ###
-
-Status of a server-side IFC export job.
-
-| Name | Documentation |
-| ---- | ------------- |
-| CANCELLED | The job has been cancelled. | 
-| DONE | The job is completed. | 
-| FAILED | The job has failed. | 
-| RUNNING | The job is currently running. | 
-| SCHEDULED | The job has been scheduled but has not started yet. | 
 
 ### SubscriptionDurability ###
 
@@ -1312,21 +1399,42 @@ The specified query failed to complete its execution.
 | ---- | ---- | ------------- |
 | reason | string | Reason for the query failing to complete its execution. |
 
-Used in: Hawk.query.
+Used in: Hawk.query, Hawk.timedQuery, Hawk.fetchAsyncQueryResults.
+
+### HawkFactoryNotFound ###
+No Hawk factory exists with that name.
+
+No fields for this entity.
+
+Used in: Hawk.createInstance.
 
 ### HawkInstanceNotFound ###
 No Hawk instance exists with that name.
 
 No fields for this entity.
 
-Used in: Hawk.removeInstance, Hawk.startInstance, Hawk.stopInstance, Hawk.syncInstance, Hawk.registerMetamodels, Hawk.unregisterMetamodels, Hawk.listMetamodels, Hawk.query, Hawk.resolveProxies, Hawk.addRepository, Hawk.isFrozen, Hawk.setFrozen, Hawk.removeRepository, Hawk.updateRepositoryCredentials, Hawk.listRepositories, Hawk.listFiles, Hawk.configurePolling, Hawk.addDerivedAttribute, Hawk.removeDerivedAttribute, Hawk.listDerivedAttributes, Hawk.addIndexedAttribute, Hawk.removeIndexedAttribute, Hawk.listIndexedAttributes, Hawk.getModel, Hawk.watchStateChanges, Hawk.watchModelChanges.
+Used in: Hawk.removeInstance, Hawk.startInstance, Hawk.stopInstance, Hawk.syncInstance, Hawk.registerMetamodels, Hawk.unregisterMetamodels, Hawk.listMetamodels, Hawk.listTypeNames, Hawk.listAttributeNames, Hawk.listMetamodelParsers, Hawk.query, Hawk.timedQuery, Hawk.resolveProxies, Hawk.asyncQuery, Hawk.addRepository, Hawk.isFrozen, Hawk.setFrozen, Hawk.removeRepository, Hawk.updateRepositoryCredentials, Hawk.listRepositories, Hawk.listFiles, Hawk.configurePolling, Hawk.addDerivedAttribute, Hawk.removeDerivedAttribute, Hawk.listDerivedAttributes, Hawk.addIndexedAttribute, Hawk.removeIndexedAttribute, Hawk.listIndexedAttributes, Hawk.getModel, Hawk.watchStateChanges, Hawk.watchModelChanges.
 
 ### HawkInstanceNotRunning ###
 The selected Hawk instance is not running.
 
 No fields for this entity.
 
-Used in: Hawk.stopInstance, Hawk.syncInstance, Hawk.registerMetamodels, Hawk.unregisterMetamodels, Hawk.listMetamodels, Hawk.query, Hawk.resolveProxies, Hawk.addRepository, Hawk.isFrozen, Hawk.setFrozen, Hawk.removeRepository, Hawk.updateRepositoryCredentials, Hawk.listRepositories, Hawk.listFiles, Hawk.configurePolling, Hawk.addDerivedAttribute, Hawk.removeDerivedAttribute, Hawk.listDerivedAttributes, Hawk.addIndexedAttribute, Hawk.removeIndexedAttribute, Hawk.listIndexedAttributes, Hawk.getModel, Hawk.watchStateChanges, Hawk.watchModelChanges.
+Used in: Hawk.stopInstance, Hawk.syncInstance, Hawk.registerMetamodels, Hawk.unregisterMetamodels, Hawk.listMetamodels, Hawk.listTypeNames, Hawk.listAttributeNames, Hawk.listMetamodelParsers, Hawk.query, Hawk.timedQuery, Hawk.resolveProxies, Hawk.asyncQuery, Hawk.addRepository, Hawk.isFrozen, Hawk.setFrozen, Hawk.removeRepository, Hawk.updateRepositoryCredentials, Hawk.listRepositories, Hawk.listFiles, Hawk.configurePolling, Hawk.addDerivedAttribute, Hawk.removeDerivedAttribute, Hawk.listDerivedAttributes, Hawk.addIndexedAttribute, Hawk.removeIndexedAttribute, Hawk.listIndexedAttributes, Hawk.getModel, Hawk.watchStateChanges, Hawk.watchModelChanges.
+
+### HawkMetamodelNotFound ###
+The selected Hawk instance does not have a metamodel with that URI.
+
+No fields for this entity.
+
+Used in: Hawk.listTypeNames, Hawk.listAttributeNames.
+
+### HawkTypeNotFound ###
+The selected Hawk instance does not have a type with that name.
+
+No fields for this entity.
+
+Used in: Hawk.listAttributeNames.
 
 ### InvalidDerivedAttributeSpec ###
 The derived attribute specification is not valid.
@@ -1376,14 +1484,14 @@ The specified query is not valid.
 | ---- | ---- | ------------- |
 | reason | string | Reason for the query not being valid. |
 
-Used in: Hawk.query.
+Used in: Hawk.query, Hawk.timedQuery, Hawk.asyncQuery, Hawk.cancelAsyncQuery, Hawk.fetchAsyncQueryResults.
 
 ### UnknownQueryLanguage ###
 The specified query language is not supported by the operation.
 
 No fields for this entity.
 
-Used in: Hawk.query.
+Used in: Hawk.query, Hawk.timedQuery, Hawk.asyncQuery.
 
 ### UnknownRepositoryType ###
 The specified repository type is not supported by the operation.
@@ -1418,3 +1526,4 @@ Used in: Hawk.addRepository.
 This file was automatically generated by Ecore2Thrift.
 
   https://github.com/bluezio/ecore2thrift
+
