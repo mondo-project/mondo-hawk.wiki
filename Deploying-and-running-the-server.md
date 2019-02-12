@@ -133,7 +133,7 @@ As an example, if you would like to use the director's `-installIU` command to a
 
 ```
 ./eclipse \
-  -application org.eclipse.equinox.p2.director
+  -application org.eclipse.equinox.p2.director \
   -repository list,of,update,site,URLs \
   -installIU name.of.feature.feature.group/version,... \
   -destination /path/to/hawk/server/directory
