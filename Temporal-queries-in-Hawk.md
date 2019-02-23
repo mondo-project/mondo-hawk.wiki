@@ -68,3 +68,9 @@ Timeline queries
 If you want to obtain the results of a certain query for all versions of a model, you can use the TimelineEOLQueryEngine instead. This operates by repeating the same query while changing the global timepoint of the graph, so you can write your query as a normal one and see how it evolves over time. For instance, if using `return Model.allInstances.size;`, you would see how the number of instances evolved over the various versions of the graph.
 
 NOTE: due to current implementation restrictions, this will only process versions where type nodes changed (i.e. objects were created or deleted). We plan to lift this restriction in the near future.
+
+Current limitations
+---
+
+* Subtree contexts, file-first/derived allOf and traversal scoping are not yet implemented for this query engine.
+* Derived features will only work if added before any VCSes are added, and the impact of adding multiple VCS with their own histories has not been tested yet. Please make sure to report any issues!
