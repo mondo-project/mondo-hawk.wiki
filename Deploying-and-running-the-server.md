@@ -144,3 +144,5 @@ To find out which feature to install, you could either inspect the `features` fo
 1. From within the console, use `provaddrepo URL` to add the repository to the p2 provisioner. This may take a while to complete for large composite update sites.
 2. Use `provlg URL` to list the feature groups that you may install from the update site at that URL, and their versions.
 3. In theory, you should be able to use `provinstall FEATURE VERSION` to install it, but we have found the p2 director `-installIU` approach to be more reliable. `provinstall` can sometimes fail with no useful debug messages, unfortunately.
+
+In order to upgrade an existing plugin, you will need to remove it and then add the new release, by running `-removeIU name.of.feature.feature.group/versionInstalled` first, and then running `-installIU name.of.feature.feature.group/versionUpgraded`. Unfortunately, the p2 director app cannot upgrade plugins in place.
