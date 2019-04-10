@@ -34,6 +34,10 @@ The actual primitives are quite simple. In the time-aware dialect of Hawk, types
 * `x.next`, `x.prev`/`x.previous`: next / previous version
 * `x.time`: version timepoint
 
+Model entities (for now: we plan to extend this to types, see #81) support Boolean predicates over their versions:
+
+* `x.always(version | predicate over version)`: true if and only if the predicate is true for every version of `x`.
+
 The `Model` global reference is also extended with new operations:
 
 * `Model.allInstancesNow` returns all instances of the model at the timepoint equal to current system time.
@@ -72,5 +76,5 @@ NOTE: due to current implementation restrictions, this will only process version
 Current limitations
 ---
 
-* Subtree contexts, file-first/derived allOf and traversal scoping are not yet implemented for this query engine.
+* Subtree contexts, file-first/derived allOf and traversal scoping are not yet implemented for this query engine. File/repository patterns *do* work.
 * Derived features will only work if added before any VCSes are added, and the impact of adding multiple VCS with their own histories has not been tested yet. Please make sure to report any issues!
