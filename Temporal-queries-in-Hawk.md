@@ -34,11 +34,15 @@ The actual primitives are quite simple. In the time-aware dialect of Hawk, types
 * `x.next`, `x.prev`/`x.previous`: next / previous version
 * `x.time`: version timepoint
 
-Model entities (for now: we plan to extend this to types, see #81) support Boolean predicates over their versions:
+It is possible to evaluate assertions over the history of a type or model element:
 
 * `x.always(version | predicate over version)`: true if and only if the predicate is true for every version of `x`.
+* `x.never(version | predicate over version)`: true if and only if the predicate is false for every version of `x`.
+* `x.eventually(version | predicate over version)`: true if the predicate is true for some version of `x`.
+* `x.eventuallyAtLeast(version | predicate over version, count)`: true if the predicate is true in at least `count` versions of `x`.
+* `x.eventuallyAtMost(version | predicate over version, count)`: true if the predicate is true in at least one version and at most `count` versions of `x`.
 
-The `Model` global reference is also extended with new operations:
+The `Model` global reference is extended with new operations:
 
 * `Model.allInstancesNow` returns all instances of the model at the timepoint equal to current system time.
 * `Model.allInstancesAt(timepoint)` returns all instances of the model at the specified timepoint, measured in the integer amount of milliseconds elapsed since the epoch.
