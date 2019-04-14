@@ -36,7 +36,7 @@ The actual primitives are quite simple. In the time-aware dialect of Hawk, types
 
 It is possible to evaluate assertions over the history of a type or model element:
 
-* `x.always(version | predicate over version)`: true if and only if the predicate is true for every version of `x`.
+* `x.always(version | predicate over version)`: true if and only if ("iff") the predicate is true for every version of `x`.
 * `x.never(version | predicate over version)`: true iff the predicate is false for every version of `x`.
 * `x.eventually(version | predicate over version)`: true iff the predicate is true for some version of `x`.
 * `x.eventuallyAtLeast(version | predicate over version, count)`: true iff the predicate is true in at least `count` versions of `x`.
