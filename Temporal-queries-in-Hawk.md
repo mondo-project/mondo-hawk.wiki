@@ -46,6 +46,7 @@ The versions in scope for the above assertions can be limited with:
 
 * `x.since(version | predicate over version)` will return the type/model element in the oldest timepoint since that of `x` for which the predicate holds, or `null` if it does not exist. The returned type/model element will only report versions from its timepoint onwards. This esentially imposes a closed start range for the versions.
 * `x.after(version | predicate over version)` will return the type/model element in the timepoint immediately after the oldest timepoint for which the predicate holds, or `null` if it does not exist. It is essentially a variant of `x.since` that implements an open start range for the versions.
+* `x.until(version | predicate over version)` will return the the same type/model element, but it will only report versions up to and including the first one for which the predicate holds, or `null` if such a version does not exist. This implements a closed end range for the versions.
 
 The `Model` global reference is extended with new operations:
 
