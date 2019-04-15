@@ -42,6 +42,10 @@ It is possible to evaluate assertions over the history of a type or model elemen
 * `x.eventuallyAtLeast(version | predicate over version, count)`: true iff the predicate is true in at least `count` versions of `x`.
 * `x.eventuallyAtMost(version | predicate over version, count)`: true iff the predicate is true in at least one version and at most `count` versions of `x`.
 
+The versions in scope for the above assertions can be limited with:
+
+* `x.since(version | predicate over version)` will return the type/model element in the oldest timepoint since that of `x` for which the predicate holds, or `null` if it does not exist. The returned type/model element will only report versions from its timepoint onwards. This esentially imposes a closed start range for the versions.
+
 The `Model` global reference is extended with new operations:
 
 * `Model.allInstancesNow` returns all instances of the model at the timepoint equal to current system time.
