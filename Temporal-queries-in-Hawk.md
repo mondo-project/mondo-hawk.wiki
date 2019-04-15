@@ -45,6 +45,7 @@ It is possible to evaluate assertions over the history of a type or model elemen
 The versions in scope for the above assertions can be limited with:
 
 * `x.since(version | predicate over version)` will return the type/model element in the oldest timepoint since that of `x` for which the predicate holds, or `null` if it does not exist. The returned type/model element will only report versions from its timepoint onwards. This esentially imposes a closed start range for the versions.
+* `x.after(version | predicate over version)` will return the type/model element in the timepoint immediately after the oldest timepoint for which the predicate holds, or `null` if it does not exist. It is essentially a variant of `x.since` that implements an open start range for the versions.
 
 The `Model` global reference is extended with new operations:
 
