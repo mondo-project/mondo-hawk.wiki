@@ -44,10 +44,11 @@ It is possible to evaluate assertions over the history of a type or model elemen
 
 The versions in scope for the above assertions can be limited with:
 
-* `x.since(version | predicate over version)` will return the type/model element in the oldest timepoint since that of `x` for which the predicate holds, or `null` if it does not exist. The returned type/model element will only report versions from its timepoint onwards. This esentially imposes a closed start range for the versions.
-* `x.after(version | predicate over version)` will return the type/model element in the timepoint immediately after the oldest timepoint for which the predicate holds, or `null` if it does not exist. It is essentially a variant of `x.since` that implements an open start range for the versions.
-* `x.until(version | predicate over version)` will return the the same type/model element, but it will only report versions up to and including the first one for which the predicate holds, or `null` if such a version does not exist. This implements a closed end range for the versions.
-* `x.before(version | predicate over version)` will return the same type/model element, but it will only report versions before (excluding) the first one for which the predicate holds, or `null` if such a version does not exist. This implements an open end range for the versions.
+* `x.since(version | predicate over version)` will return the type/model element in the oldest timepoint since that of `x` for which the predicate holds, or `null` if it does not exist. The returned type/model element will only report versions from its timepoint onwards. This esentially imposes a left-closed version interval.
+* `x.after(version | predicate over version)` will return the type/model element in the timepoint immediately after the oldest timepoint for which the predicate holds, or `null` if it does not exist. It is essentially a variant of `x.since` that implements a left-open interval.
+* `x.until(version | predicate over version)` will return the the same type/model element, but it will only report versions up to and including the first one for which the predicate holds, or `null` if such a version does not exist. This implements a right-closed version interval.
+* `x.before(version | predicate over version)` will return the same type/model element, but it will only report versions before (excluding) the first one for which the predicate holds, or `null` if such a version does not exist. This implements a right-open interval.
+* `x.when(version | predicate over version)` will return the type/model element in the oldest timepoint since that of `x` for which the predicate holds, or `null` if it does not exist. The returned type/model element will only report versions from its timepoint onwards that match the predicate. This is a left-closed, filtered interval.
 
 The `Model` global reference is extended with new operations:
 
