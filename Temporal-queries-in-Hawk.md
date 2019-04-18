@@ -50,6 +50,15 @@ The versions in scope for the above assertions can be limited with:
 * `x.before(version | predicate over version)` will return the same type/model element, but it will only report versions before (excluding) the first one for which the predicate holds, or `null` if such a version does not exist. This implements a right-open interval.
 * `x.when(version | predicate over version)` will return the type/model element in the oldest timepoint since that of `x` for which the predicate holds, or `null` if it does not exist. The returned type/model element will only report versions from its timepoint onwards that match the predicate. This is a left-closed, filtered interval.
 
+You can also limit the available versions from an existing type / model element:
+
+* `x.sinceThen`: version of `x` that will only report the versions from `x` onwards (included).
+* `x.afterThen`: next version of `x` that will only report the versions after `x` (excluded). `null` if a next version does not exist.
+* `x.untilThen`: version of `x` that will only report the versions up to `x` (included).
+* `x.beforeThen`: previous version of `x` that will only report the versions before `x` (excluded). `null` if a previous version does not exist.
+
+You can undo the scoping with `.unscoped`. This will give you the same model element or type, but with all the versions available once more.
+
 The `Model` global reference is extended with new operations:
 
 * `Model.allInstancesNow` returns all instances of the model at the timepoint equal to current system time.
