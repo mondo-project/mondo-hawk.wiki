@@ -21,7 +21,7 @@ The usual type -> model element graph in Hawk is extended to give both types and
 
 Timepoints are provided by the Hawk connectors, and they tend to be commit timestamps or file timestamps. In SVN, these are commit timestamps to millisecond precision.
 
-Extra attributes and operations
+Basic history traversal primitives
 ---
 
 The actual primitives are quite simple. In the time-aware dialect of Hawk, types and model elements expose the following additional attributes and operations:
@@ -34,6 +34,9 @@ The actual primitives are quite simple. In the time-aware dialect of Hawk, types
 * `x.next`, `x.prev`/`x.previous`: next / previous version
 * `x.time`: version timepoint
 
+Temporal assertions
+---
+
 It is possible to evaluate assertions over the history of a type or model element:
 
 * `x.always(version | predicate over version)`: true if and only if ("iff") the predicate is true for every version of `x`.
@@ -42,13 +45,19 @@ It is possible to evaluate assertions over the history of a type or model elemen
 * `x.eventuallyAtLeast(version | predicate over version, count)`: true iff the predicate is true in at least `count` versions of `x`.
 * `x.eventuallyAtMost(version | predicate over version, count)`: true iff the predicate is true in at least one version and at most `count` versions of `x`.
 
-The versions in scope for the above assertions can be limited with:
+Scoping views (predicate-based)
+---
+
+The versions in scope for the above assertions and primitives can be limited with:
 
 * `x.since(version | predicate over version)` will return the type/model element in the oldest timepoint since that of `x` for which the predicate holds, or `null` if it does not exist. The returned type/model element will only report versions from its timepoint onwards. This esentially imposes a left-closed version interval.
 * `x.after(version | predicate over version)` will return the type/model element in the timepoint immediately after the oldest timepoint for which the predicate holds, or `null` if it does not exist. It is essentially a variant of `x.since` that implements a left-open interval.
 * `x.until(version | predicate over version)` will return the the same type/model element, but it will only report versions up to and including the first one for which the predicate holds, or `null` if such a version does not exist. This implements a right-closed version interval.
 * `x.before(version | predicate over version)` will return the same type/model element, but it will only report versions before (excluding) the first one for which the predicate holds, or `null` if such a version does not exist. This implements a right-open interval.
 * `x.when(version | predicate over version)` will return the type/model element in the oldest timepoint since that of `x` for which the predicate holds, or `null` if it does not exist. The returned type/model element will only report versions from its timepoint onwards that match the predicate. This is a left-closed, filtered interval.
+
+Scoping views (context-based)
+---
 
 You can also limit the available versions from an existing type / model element:
 
@@ -58,6 +67,22 @@ You can also limit the available versions from an existing type / model element:
 * `x.beforeThen`: previous version of `x` that will only report the versions before `x` (excluded). `null` if a previous version does not exist.
 
 You can undo the scoping with `.unscoped`. This will give you the same model element or type, but with all the versions available once more.
+
+Scoping views (based on derived attributes)
+---
+
+Some of the events we may be interested in may be very rare. In long histories, it may be very expensive to find such rare events by iterating over all the versions of a model element. In these cases, it is possible to define a derived Boolean attribute (e.g. `HasManyChildren` for a `Tree`, with definiton `return self.children.size > 100;`) on a type, and then use these additional operations:
+
+* `x.whenAnnotated('AttributeName')`: returns a view of the model element `x` that exposes all the versions when the derived attribute named `AttributeName` defined on the type of `x` was `true`. The view will be at the earliest timepoint when this happened.
+* `x.sinceAnnotated('AttributeName')`: equivalent to `since`, but using the derived attribute `AttributeName`.
+* `x.afterAnnotated('AttributeName')`: equivalent to `after`. See above.
+* `x.untilAnnotated('AttributeName')`: equivalent to `until`. See above.
+* `x.beforeAnnotated('AttributeName')`: equivalent to `before`. See above.
+
+*IMPORTANT*: until #83 is resolved, you will need to define these derived attributes *before* you index any model versions.
+
+Global operations on the model
+---
 
 The `Model` global reference is extended with new operations:
 
