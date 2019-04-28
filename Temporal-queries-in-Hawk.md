@@ -79,7 +79,7 @@ Some of the events we may be interested in may be very rare. In long histories, 
 * `x.untilAnnotated('AttributeName')`: equivalent to `until`. See above.
 * `x.beforeAnnotated('AttributeName')`: equivalent to `before`. See above.
 
-*IMPORTANT*: until #83 is resolved, you will need to define these derived attributes *before* you index any model versions.
+*IMPORTANT*: until [#83](/mondo-project/mondo-hawk/issues/83) is resolved, you will need to define these derived attributes *before* you index any model versions.
 
 Global operations on the model
 ---
