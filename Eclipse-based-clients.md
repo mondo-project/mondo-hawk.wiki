@@ -30,7 +30,9 @@ All these aspects are transparent to the user: the only difference is selecting 
 
 There are many different use cases for retrieving models over the network, each with their own requirements. The EMF model abstraction uses a `.hawkmodel` model access descriptor to specify the exact configuration we want to use when fetching the model over the network. `.hawkmodel` files can be opened by any EMF-compatible tool and operate just like a regular model.
 
-To simplify the creation and maintenance of these `.hawkmodel` files, an Eclipse-based editor is provided in the "Remote Hawk EMF Model UI Feature". The editor is divided into three tabs: a form-based tab for editing most aspects of the descriptor in a controlled manner, another form-based tab for editing the effective metamodel to limit the contents of the model, and a text-based tab for editing the descriptor directly.
+To simplify the creation and maintenance of these `.hawkmodel` files, an Eclipse-based editor is provided in the "Remote Hawk EMF Model UI Feature". To create a `.hawkmodel` file, use "File > New > Other... > Hawk > Remote Hawk Model Descriptor File" from the Eclipse IDE.
+
+The editor is divided into three tabs: a form-based tab for editing most aspects of the descriptor in a controlled manner, another form-based tab for editing the effective metamodel to limit the contents of the model, and a text-based tab for editing the descriptor directly.
 
 ### Main tab
 
