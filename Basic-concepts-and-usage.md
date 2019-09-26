@@ -16,7 +16,7 @@ VCS managers | Integrate file-based model repositories | Local folders, [SVN](ht
 Using Hawk generally involves these steps:
 
 1. Create a new Hawk index, based on a specific backend (e.g. Neo4j or OrientDB).
-2. Add the required metamodels to the index, making sure that each metamodel is added after the metamodels it depends on.
+2. Add the required metamodels to the index.
 3. Add the model repositories to be monitored.
 4. Wait for the initial batch insert (may take some time in large repositories).
 5. Add the desired indexed and derived attributes.
@@ -69,7 +69,7 @@ The configure dialog has several tabs. For managing metamodels, we need to go to
 
 To try out Hawk, we recommend adding the [JDTAST.ecore](https://raw.githubusercontent.com/mondo-project/mondo-hawk/master/org.hawk.emf/src/org/hawk/emf/metamodel/examples/single/JDTAST.ecore) metamodel, which was used in the [GraBaTs 2009 case study from AtlanMod](http://www.emn.fr/z-info/atlanmod/index.php/GraBaTs_2009_Case_Study). For Modelio metamodels, use the [metamodel-descriptor.xml](https://github.com/mondo-project/mondo-hawk/raw/master/tests/org.hawk.modelio.exml.tests/resources/metamodel/metamodel_descriptor.xml) for Modelio 3.6 projects (for older projects, use the older descriptors included as `metamodel_*.xml` files in the Modelio 3.6 [sources](http://forge.modelio.org/projects/modelio3-development-app/files)).
 
-Keep in mind that metamodels may have dependencies to others. You will need to either add all metamodels at once, or add each metamodel after those it depends upon.
+Keep in mind that metamodels may have dependencies to others. You will need to either add all metamodels at once, or add each metamodel after those it depends upon. If adding all the metamodels at once, Hawk will rearrange their addition taking into account their mutual dependencies.
 
 _Note:_ the EMF driver can parse regular Ecore metamodels with the `.ecore` extension.
 
