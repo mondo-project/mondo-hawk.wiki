@@ -16,7 +16,7 @@ VCS managers | Integrate file-based model repositories | Local folders, [SVN](ht
 Using Hawk generally involves these steps:
 
 1. Create a new Hawk index, based on a specific backend (e.g. Neo4j or OrientDB).
-2. Add the required metamodels to the index.
+2. Add the required metamodels to the index, making sure that each metamodel is added after the metamodels it depends on.
 3. Add the model repositories to be monitored.
 4. Wait for the initial batch insert (may take some time in large repositories).
 5. Add the desired indexed and derived attributes.
@@ -68,6 +68,8 @@ After creating the index, the next step is to register the metamodels of the mod
 The configure dialog has several tabs. For managing metamodels, we need to go to the "Metamodels" tab. It will list the URIs of the currently registered metamodels. If a metamodel we need is not listed there, we can use the "Add" button to provide Hawk with the appropriate file to be indexed (e.g. the `.ecore` file for EMF-based models, or the `metamodel-descriptor.xml` for Modelio-based models). We can also "Remove" metamodels: this will remove all dependent models and metamodels as well.
 
 To try out Hawk, we recommend adding the [JDTAST.ecore](https://raw.githubusercontent.com/mondo-project/mondo-hawk/master/org.hawk.emf/src/org/hawk/emf/metamodel/examples/single/JDTAST.ecore) metamodel, which was used in the [GraBaTs 2009 case study from AtlanMod](http://www.emn.fr/z-info/atlanmod/index.php/GraBaTs_2009_Case_Study). For Modelio metamodels, use the [metamodel-descriptor.xml](https://github.com/mondo-project/mondo-hawk/raw/master/tests/org.hawk.modelio.exml.tests/resources/metamodel/metamodel_descriptor.xml) for Modelio 3.6 projects (for older projects, use the older descriptors included as `metamodel_*.xml` files in the Modelio 3.6 [sources](http://forge.modelio.org/projects/modelio3-development-app/files)).
+
+Keep in mind that metamodels may have dependencies to others. You will need to either add all metamodels at once, or add each metamodel after those it depends upon.
 
 _Note:_ the EMF driver can parse regular Ecore metamodels with the `.ecore` extension.
 
